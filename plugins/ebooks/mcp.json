@@ -3,14 +3,7 @@
   "mcpServers": {
     "ebooks": {
       "type": "streamable-http",
-      "url": "https://ebooks.derose.app/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth"
-          }
-        }
-      }
+      "url": "https://ebooks.derose.app/mcp"
     }
   }
 }

@@ -72,6 +72,12 @@ class MarketplaceCompatibilityTest < Minitest::Test
     end
   end
 
+  def test_ebooks_mcp_uses_endpoint_discovery
+    server = read_json("plugins/ebooks/mcp.json").fetch("mcpServers").fetch("ebooks")
+
+    assert_empty server.keys - %w[type url headers]
+  end
+
   def test_crm_review_and_publication_metadata_match_portable_package
     portable = read_json("plugins/crm/plugin.json").fetch("extensions").fetch("com.openai")
     codex = read_json("plugins/crm/.codex-plugin/plugin.json")

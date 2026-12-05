@@ -211,8 +211,10 @@ También incluye la skill de
 que verifica la grafía y las variantes con referencias incluidas en el plugin.
 Podés usar esas referencias sin conectarte al MCP de eBooks.
 
-Para vincular la cuenta por OAuth, necesitás un cliente preregistrado con su
-callback exacto, una invitación al MCP y acceso vigente al catálogo.
+En Codex, conectá DeROSE eBooks e iniciá sesión cuando se abra el lector.
+Codex descubre la configuración de OAuth y registra su cliente. Para
+autorizarlo, necesitás una invitación al MCP y acceso vigente al catálogo.
+Otros clientes pueden requerir un registro previo de su URL de retorno.
 La primera entrega de texto, incluso en un extracto de búsqueda, puede
 registrar el uso de la obra.
 
