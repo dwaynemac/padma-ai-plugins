@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ebooks": {
+      "type": "http",
+      "url": "https://ebooks.derose.app/mcp"
+    }
+  }
+}

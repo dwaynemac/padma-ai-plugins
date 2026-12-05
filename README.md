@@ -10,6 +10,7 @@ trabajar con sus datos desde Codex y Claude Code.
 | [`crm`](#crm) | Gestiona la relación con los contactos y el seguimiento comercial. Permite registrar comunicaciones, consultar métricas de conversión y administrar proyectos y tareas operativas. |
 | [`money`](#money) | Gestiona las finanzas del negocio. Permite consultar saldos y movimientos, administrar presupuestos y planes de pago, e identificar meses impagos. |
 | [`learn`](#learn) | Gestiona la actividad educativa de la escuela. Permite administrar alumnos, accesos, suscripciones, publicaciones, cursos, reservas y asistencia. |
+| [`ebooks`](#ebooks) | Busca pasajes en DeROSE eBooks, verifica citas con enlaces al lector y consulta la nomenclatura de ásanas de Swásthya Yôga. |
 | [`padma`](#padma) | Relaciona registros verificados entre productos. Usa las conexiones de los otros plugins para reunir, por ejemplo, el historial comercial, los pagos y la asistencia de un alumno. |
 
 Instalá el plugin del producto que necesites. Si la consulta cruza productos,
@@ -24,6 +25,8 @@ incluyen skills específicas que podés invocar con estos pedidos.
 | `crm` | [Pendientes del equipo](plugins/crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
 | `money` | [Revisión de mensualidades](plugins/money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |
 | `learn` | [Revisión de asistencia](plugins/learn/skills/revision-de-asistencia/SKILL.md) | «Compará las últimas dos semanas completas y decime qué clases u horarios revisar». |
+| `ebooks` | [Buscar y citar en DeROSE eBooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md) | «Buscá pasajes sobre la respiración y citá las fuentes en el lector». |
+| `ebooks` | [Nombres de ásanas de Swásthya Yôga](plugins/ebooks/skills/asana-names-swasthya-yoga/SKILL.md) | «Verificá los nombres y las variantes de los ásanas de esta secuencia». |
 
 **Nota:** el repositorio y el marketplace antes se llamaban `padma-tools`.
 El nombre actual de ambos es `padma-ai-plugins`.
@@ -76,6 +79,7 @@ claude plugin marketplace add dwaynemac/padma-ai-plugins
 claude plugin install crm@padma-ai-plugins
 claude plugin install money@padma-ai-plugins
 claude plugin install learn@padma-ai-plugins
+claude plugin install ebooks@padma-ai-plugins
 claude plugin install padma@padma-ai-plugins
 ```
 
@@ -191,6 +195,26 @@ La skill enseña a releer el resultado y distinguir cambios locales, efectos
 confirmados por gateways y sincronizaciones pendientes.
 Consultá el [contrato de operaciones](plugins/learn/skills/padma-learn/references/mcp-operations.md)
 y la [guía de reportes](plugins/learn/skills/padma-learn/references/reports.md).
+
+### eBooks
+
+El plugin `ebooks` conecta con el MCP de producción de DeROSE eBooks. Podés
+consultar el catálogo autorizado, buscar pasajes y obtener citas con enlaces
+a la edición y la ubicación en el lector. Usá
+[buscar-y-citar-ebooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md)
+cuando quieras verificar una cita o buscar referencias sobre un tema.
+La skill consulta y verifica pasajes exclusivamente con el MCP. Si hace
+falta conectar la cuenta de DeROSE eBooks, te lo indica antes de continuar.
+
+También incluye la skill de
+[nombres de ásanas de Swásthya Yôga](plugins/ebooks/skills/asana-names-swasthya-yoga/SKILL.md),
+que verifica la grafía y las variantes con referencias incluidas en el plugin.
+Podés usar esas referencias sin conectarte al MCP de eBooks.
+
+Para vincular la cuenta por OAuth, necesitás un cliente preregistrado con su
+callback exacto, una invitación al MCP y acceso vigente al catálogo.
+La primera entrega de texto, incluso en un extracto de búsqueda, puede
+registrar el uso de la obra.
 
 ### PADMA
 
