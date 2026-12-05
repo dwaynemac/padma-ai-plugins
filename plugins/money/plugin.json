@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "money",
-  "version": "0.1.15+codex.20261119193750",
+  "version": "0.1.16+codex.20261205191340",
   "description": "Consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months.",
   "author": {
-    "name": "PADMA"
+    "name": "HARAPPA srl"
   },
   "homepage": "https://app.notion.com/p/d3f8c1b5da5c44be8ec38d06891c185c",
   "repository": "https://github.com/dwaynemac/padma-ai-plugins",

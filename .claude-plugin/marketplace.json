@@ -3,7 +3,7 @@
   "name": "padma-ai-plugins",
   "description": "Plugins for PADMA CRM, Money, Learn, and DeROSE eBooks in Claude Code.",
   "owner": {
-    "name": "PADMA"
+    "name": "HARAPPA srl"
   },
   "plugins": [
     {

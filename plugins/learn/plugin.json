@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "learn",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports.",
   "author": {
-    "name": "PADMA"
+    "name": "HARAPPA srl"
   },
   "homepage": "https://learn.derose.app/",
   "repository": "https://github.com/dwaynemac/padma-ai-plugins",
@@ -21,7 +21,7 @@
         "displayName": "PADMA Learn",
         "shortDescription": "Administrá tu escuela en Learn",
         "longDescription": "Administrá publicaciones, alumnos y accesos, suscripciones, cursos, módulos y miembros, reservas, precios de reservas de invitados y check-ins de tus escuelas autorizadas. Consultá los reportes administrativos de asistencia con los mismos permisos que tu usuario docente.",
-        "developerName": "PADMA",
+        "developerName": "HARAPPA srl",
         "category": "Productivity",
         "capabilities": [
           "Interactive",

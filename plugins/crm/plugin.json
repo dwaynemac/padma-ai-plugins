@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crm",
-  "version": "0.3.21",
+  "version": "0.3.29",
   "description": "Consult authorized PADMA CRM contacts, saved-list rules, tag and marketing method assignments, Operations project members and sections, multi-project task assignments, collaborators, recurrence, comments, and task change history, rankings, Learn links, properties, activity, statistics, and WhatsApp Business conversations, and safely create or update supported records through its remote MCP server. Prefer and attempt MCP first; CRM browser access requires an explicit user request and preserves authorization and data restrictions.",
   "author": {
-    "name": "PADMA"
+    "name": "HARAPPA srl"
   },
   "homepage": "https://crm.derose.app/",
   "repository": "https://github.com/dwaynemac/padma-ai-plugins",
@@ -21,7 +21,7 @@
         "displayName": "PADMA CRM",
         "shortDescription": "Contacts, tasks and WhatsApp",
         "longDescription": "Search and manage contacts, commercial activity, projects, tasks, comments, and task change history in your authorized PADMA CRM accounts. Use saved lists, tags, marketing methods, supported properties, communications, and school statistics with your existing permissions. Read WhatsApp Business conversations and queue text replies or reactions on enabled lines. Government identifiers and identity documents are not supported through this plugin. Prioriza e intenta primero MCP. Para CRM, permite navegador solo ante solicitud explícita, con los mismos límites de cuenta, permisos, datos y confirmaciones.",
-        "developerName": "PADMA",
+        "developerName": "HARAPPA srl",
         "category": "Productivity",
         "capabilities": [
           "Interactive",

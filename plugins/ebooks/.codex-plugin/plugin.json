@@ -1,9 +1,9 @@
 {
   "name": "ebooks",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Buscá y citá pasajes de DeROSE eBooks con enlaces al lector y consultá la nomenclatura de ásanas de Swásthya Yôga.",
   "author": {
-    "name": "PADMA"
+    "name": "HARAPPA srl"
   },
   "homepage": "https://ebooks.derose.app/",
   "repository": "https://github.com/dwaynemac/padma-ai-plugins",
@@ -20,7 +20,7 @@
     "displayName": "DeROSE eBooks",
     "shortDescription": "Buscá y citá pasajes de tu biblioteca",
     "longDescription": "Consultá las obras autorizadas de DeROSE eBooks, verificá citas en su contexto y enlazá a la ubicación exacta en el lector. Para consultar el catálogo necesitás una invitación al MCP y acceso vigente. También podés verificar nombres y variantes de ásanas de Swásthya Yôga con las referencias incluidas.",
-    "developerName": "PADMA",
+    "developerName": "HARAPPA srl",
     "category": "Productivity",
     "capabilities": [
       "Interactive"

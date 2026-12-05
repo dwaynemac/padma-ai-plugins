@@ -1,9 +1,9 @@
 {
   "name": "padma",
-  "version": "0.1.20+codex.20261124153357",
+  "version": "0.1.21+codex.20261205191340",
   "description": "Cruzar datos de CRM, Learn y Money para analizar la situación integral de un contacto o de una escuela, con vínculos de identidad verificados, períodos explícitos y fuentes autorizadas.",
   "author": {
-    "name": "PADMA"
+    "name": "HARAPPA srl"
   },
   "homepage": "https://derose.app/",
   "repository": "https://github.com/dwaynemac/padma-ai-plugins",
@@ -20,7 +20,7 @@
     "displayName": "PADMA",
     "shortDescription": "Coordiná CRM, Money y Learn desde un agente",
     "longDescription": "Cruza el historial y estado comercial de CRM, el acceso y actividad educativa de Learn y los planes y movimientos de Money. Analiza contactos específicos y la situación general de una escuela. Verifica vínculos de identidad dentro de organizaciones autorizadas de forma independiente. Prioriza MCP. El acceso por navegador en CRM requiere una solicitud explícita y sigue las reglas de padma-crm.",
-    "developerName": "PADMA",
+    "developerName": "HARAPPA srl",
     "category": "Productivity",
     "capabilities": [
       "Interactive"

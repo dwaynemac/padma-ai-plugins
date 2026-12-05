@@ -18,7 +18,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
 
     assert_equal "https://anthropic.com/claude-code/marketplace.schema.json",
                  claude.fetch("$schema")
-    assert_equal "PADMA", claude.dig("owner", "name")
+    assert_equal "HARAPPA srl", claude.dig("owner", "name")
     assert_equal codex.fetch("plugins").map { |plugin| plugin.fetch("name") }.sort,
                  claude.fetch("plugins").map { |plugin| plugin.fetch("name") }.sort
 
@@ -47,6 +47,11 @@ class MarketplaceCompatibilityTest < Minitest::Test
       %w[name version description author homepage repository keywords].each do |field|
         assert_equal codex_manifest[field], portable_manifest[field]
       end
+      assert_equal "HARAPPA srl", codex_manifest.dig("author", "name")
+      assert_equal "HARAPPA srl", claude_manifest.dig("author", "name")
+      assert_equal "HARAPPA srl", codex_manifest.dig("interface", "developerName")
+      portable_interface = portable_manifest.dig("extensions", "com.openai", "interface")
+      assert_equal "HARAPPA srl", portable_interface["developerName"] if portable_interface
       assert_equal "./skills/", claude_manifest.fetch("skills")
 
       assert_portable_skills(name)
