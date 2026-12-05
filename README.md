@@ -25,7 +25,7 @@ incluyen skills específicas que podés invocar con estos pedidos.
 | `crm` | [Pendientes del equipo](plugins/crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
 | `money` | [Revisión de mensualidades](plugins/money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |
 | `learn` | [Revisión de asistencia](plugins/learn/skills/revision-de-asistencia/SKILL.md) | «Compará las últimas dos semanas completas y decime qué clases u horarios revisar». |
-| `ebooks` | [Buscar y citar en DeROSE eBooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md) | «Buscá pasajes sobre la respiración y citá las fuentes en el lector». |
+| `ebooks` | [Buscar y citar en DeROSE eBooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md) | «¿Qué dice DeRose sobre la relación entre la respiración y las emociones? Citá los pasajes con enlaces al lector». |
 | `ebooks` | [Nombres de ásanas de Swásthya Yôga](plugins/ebooks/skills/asana-names-swasthya-yoga/SKILL.md) | «Verificá los nombres y las variantes de los ásanas de esta secuencia». |
 
 **Nota:** el repositorio y el marketplace antes se llamaban `padma-tools`.
@@ -203,8 +203,10 @@ consultar el catálogo autorizado, buscar pasajes y obtener citas con enlaces
 a la edición y la ubicación en el lector. Usá
 [buscar-y-citar-ebooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md)
 cuando quieras verificar una cita o buscar referencias sobre un tema.
-La skill consulta y verifica pasajes exclusivamente con el MCP. Si hace
-falta conectar la cuenta de DeROSE eBooks, te lo indica antes de continuar.
+La skill usa búsqueda semántica para preguntas y temas, y búsqueda por
+palabras para términos y frases concretas. Verifica cada cita con el MCP.
+Si hace falta conectar la cuenta de DeROSE eBooks, te lo indica antes de
+continuar.
 
 También incluye la skill de
 [nombres de ásanas de Swásthya Yôga](plugins/ebooks/skills/asana-names-swasthya-yoga/SKILL.md),

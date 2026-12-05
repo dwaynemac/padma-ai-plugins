@@ -1,7 +1,7 @@
 interface:
   display_name: "Buscar y citar en DeROSE eBooks"
   short_description: "Encontrá pasajes y citá su ubicación en el lector"
-  default_prompt: "Usá $buscar-y-citar-ebooks para buscar pasajes sobre la respiración con el MCP de DeROSE eBooks y citar sus enlaces al lector."
+  default_prompt: "Usá $buscar-y-citar-ebooks. ¿Qué dice DeRose sobre la relación entre la respiración y las emociones? Citá los pasajes con enlaces al lector."
 
 dependencies:
   tools:

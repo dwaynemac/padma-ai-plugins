@@ -1,6 +1,6 @@
 {
   "name": "ebooks",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Buscá y citá pasajes de DeROSE eBooks con enlaces al lector y consultá la nomenclatura de ásanas de Swásthya Yôga.",
   "author": {
     "name": "PADMA"
@@ -29,7 +29,7 @@
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",
     "defaultPrompt": [
-      "Buscá pasajes sobre la respiración con el MCP de DeROSE eBooks y citá sus enlaces al lector."
+      "¿Qué dice DeRose sobre la relación entre la respiración y las emociones? Citá los pasajes con enlaces al lector."
     ]
   }
 }
