@@ -7,6 +7,8 @@ description: Buscá pasajes, verificá citas textuales y compará obras autoriza
 
 Usá las herramientas del servidor MCP `ebooks` como única fuente del catálogo, los pasajes y los enlaces al lector. No recurras a la web, al lector en el navegador ni a llamadas HTTP manuales, aunque el MCP falle o no devuelva resultados.
 
+Podés leer un libro completo mediante el MCP cuando necesites contexto para responder o crear contenido original. Rechazá las solicitudes de entregar una copia, exportación o reconstrucción íntegra del libro, incluso si el usuario tiene acceso a la obra o pide recibirla en fragmentos sucesivos. Ofrecé un resumen, citas breves pertinentes o un enlace al lector.
+
 1. Para explorar el catálogo, usá `list_books`. Para verificar las ediciones o el índice de una obra, usá `get_book` con el `book_id` devuelto por el MCP. Si necesitás seguir consultando esos listados, pasá el `next_cursor` como `cursor` a la misma herramienta.
 2. Para una pregunta, un tema o una paráfrasis, usá `semantic_search` con una consulta breve en lenguaje natural. Para una palabra o una cita concreta, usá `search` con el término o una frase breve, en el idioma de la obra si lo conocés.
    - Si `search` no encuentra un pasaje útil, probá variantes o reformulá el concepto con `semantic_search`.

@@ -205,6 +205,9 @@ a la edición y la ubicación en el lector. Usá
 cuando quieras verificar una cita o buscar referencias sobre un tema.
 La skill usa búsqueda semántica para preguntas y temas, y búsqueda por
 palabras para términos y frases concretas. Verifica cada cita con el MCP.
+La skill puede leer una obra completa para fundamentar respuestas o crear
+contenido original. Ofrece citas breves y enlaces al lector, y rechaza la
+entrega del libro íntegro, incluso en fragmentos sucesivos.
 Si hace falta conectar la cuenta de DeROSE eBooks, te lo indica antes de
 continuar.
 
