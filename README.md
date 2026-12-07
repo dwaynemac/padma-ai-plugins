@@ -218,7 +218,7 @@ Podés usar esas referencias sin conectarte al MCP de eBooks.
 
 En Codex, conectá DeROSE eBooks e iniciá sesión cuando se abra el lector.
 Codex descubre la configuración de OAuth y registra su cliente. Para
-autorizarlo, necesitás una invitación al MCP y acceso vigente al catálogo.
+autorizarlo, necesitás acceso vigente al catálogo completo de DeROSE eBooks.
 Otros clientes pueden requerir un registro previo de su URL de retorno.
 La primera entrega de texto, incluso en un extracto de búsqueda, puede
 registrar el uso de la obra.

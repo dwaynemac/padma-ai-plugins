@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "DeROSE eBooks",
     "shortDescription": "Buscá y citá pasajes de tu biblioteca",
-    "longDescription": "Consultá las obras autorizadas de DeROSE eBooks, verificá citas en su contexto y enlazá a la ubicación exacta en el lector. Para consultar el catálogo necesitás una invitación al MCP y acceso vigente. También podés verificar nombres y variantes de ásanas de Swásthya Yôga con las referencias incluidas.",
+    "longDescription": "Consultá las obras autorizadas de DeROSE eBooks, verificá citas en su contexto y enlazá a la ubicación exacta en el lector. Para conectar DeROSE eBooks con ChatGPT, necesitás acceso vigente al catálogo completo. También podés verificar nombres y variantes de ásanas de Swásthya Yôga con las referencias incluidas.",
     "developerName": "HARAPPA srl",
     "category": "Productivity",
     "capabilities": [
