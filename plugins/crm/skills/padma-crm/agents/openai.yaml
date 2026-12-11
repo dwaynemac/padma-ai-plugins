@@ -1,7 +1,7 @@
 interface:
   display_name: "PADMA CRM"
-  short_description: "Gestionar contactos, tareas y WhatsApp Business"
-  default_prompt: "Usá $padma-crm para consultar contactos, tareas, métricas o conversaciones de WhatsApp Business en una cuenta autorizada."
+  short_description: "Gestionar contactos, tareas y campañas"
+  default_prompt: "Usá $padma-crm para consultar contactos, tareas, campañas de email, métricas o conversaciones de WhatsApp Business en una cuenta autorizada."
 
 dependencies:
   tools:

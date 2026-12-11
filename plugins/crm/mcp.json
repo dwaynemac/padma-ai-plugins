@@ -3,7 +3,28 @@
   "mcpServers": {
     "crm": {
       "type": "streamable-http",
-      "url": "https://crm.derose.app/mcp"
+      "url": "https://crm.derose.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "qoqb3n_JY4cSZlPpcypdT1t5y93E92rJqz-MSgfdSwc",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "authorizationUrl": "https://accounts.derose.app/oauth/authorize",
+            "tokenUrl": "https://accounts.derose.app/oauth/token",
+            "baseScopes": [
+              "openid",
+              "profile",
+              "account",
+              "crm"
+            ],
+            "resource": "https://crm.derose.app/mcp"
+          }
+        }
+      }
     }
   }
 }

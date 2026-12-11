@@ -67,6 +67,37 @@ The CRM hostname selects the OAuth issuer and resource. It does not restrict aut
 | `get_marketing_method_statistics` | optional account, `start_month`, `end_month` | Count distinct communication and enrollment contacts by marketing method and return conversion percentages. |
 | `get_dropout_reason_statistics` | optional account, `start_month`, `end_month` | Count distinct dropout contacts by account-defined reason. |
 
+## Email campaigns
+
+These tools require CRM Mailing permissions and a connected server that
+exposes the CRM MCP 2.3.0 campaign contract. Pass the selected
+`account_name` consistently. Draft writes, proofs, preparation, and send
+confirmation require MCP write capability.
+
+| Tool | Input in the selected account | Use |
+|---|---|---|
+| `list_mailing_campaigns` | Optional `status`, `page_size`, `cursor` | List campaigns. Continue with `next_cursor` and the same filters and page size. |
+| `get_mailing_campaign` | `campaign_id` | Read content, sender, list, status, dates, and aggregate delivery counts. |
+| `list_mailing_senders` | No additional inputs | Resolve eligible `mailing_address_id` values. Use `list_contact_lists` for saved `list_id` values. |
+| `create_mailing_campaign` | `name`, `mailing_address_id`; optional draft fields | Create a draft under the authenticated user. |
+| `update_mailing_campaign` | `campaign_id` and the draft fields to change | Edit a draft while preserving omitted fields and existing attachments. |
+| `send_mailing_campaign_test` | `campaign_id`, one `email` | Send one approved proof with a `[TEST]` subject and report `sent_count`. Mailing enforces its test rate limits. |
+| `prepare_mailing_campaign_send` | `campaign_id`, `mode` (`now` or `schedule`); `scheduled_at` for scheduling | Return the reviewed campaign, sender, list, estimated recipients, action, and a token valid for 15 minutes. Use a future RFC 3339 time with an explicit offset or `Z`. |
+| `confirm_mailing_campaign_send` | `confirmation_token` | Apply the reviewed action after the user explicitly confirms it in chat. |
+
+Draft fields are `name`, `mailing_address_id`, `list_id`, `subject`,
+`preheader`, and `body_html`. Use plain text for the preheader. CRM filters
+submitted HTML, retaining structure, links, and images while removing
+custom CSS, scripts, and embedded documents. Read back the saved version.
+
+The token is tied to the account, authenticated user, campaign, and reviewed
+action. After `preview_stale` or `invalid_confirmation_token`, request a new
+preview and get fresh approval. Resolve `sender_unavailable` or
+`no_recipients` before preparing again. The estimate reflects eligible
+subscribers at preview time. CRM evaluates the list again when the campaign
+runs. After confirmation or an uncertain response, check
+`get_mailing_campaign` for the latest status and delivery counts.
+
 ## WhatsApp Business
 
 Check that the connected server exposes the required CRM MCP 2.2.0 tools.

@@ -70,10 +70,21 @@ class MarketplaceCompatibilityTest < Minitest::Test
     end
   end
 
-  def test_money_and_learn_declare_oauth_for_openai_hosts
-    %w[money learn].each do |name|
+  def test_remote_padma_plugins_declare_oauth_for_openai_hosts
+    %w[crm money learn].each do |name|
       server = read_json("plugins/#{name}/mcp.json").fetch("mcpServers").fetch(name)
       assert_equal "oauth", server.dig("extensions", "com.openai", "auth", "type")
+      next unless name == "crm"
+
+      auth = server.fetch("extensions").fetch("com.openai").fetch("auth")
+      client = auth.fetch("client")
+      assert_equal "provided", client.fetch("mode")
+      assert_match(/\A[\w-]+\z/, client.fetch("clientId"))
+      assert_equal "none", client.fetch("tokenEndpointAuthMethod")
+      refute client.key?("clientSecret")
+      assert_equal server.fetch("url"), auth.fetch("resource")
+      assert_equal "https://accounts.derose.app/oauth/authorize", auth.fetch("authorizationUrl")
+      assert_equal "https://accounts.derose.app/oauth/token", auth.fetch("tokenUrl")
     end
   end
 

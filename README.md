@@ -392,6 +392,7 @@ Permite:
 - crear propiedades de sistema o de texto personalizadas sin duplicar valores normalizados;
 - crear comunicaciones idempotentes bajo el usuario autenticado;
 - corregir campos editables de una comunicación existente sin cambiar su contacto, autor ni metadatos de idempotencia;
+- consultar campañas de email, crear y editar borradores, enviar una prueba y confirmar un envío inmediato o programado cuando el servidor expone las herramientas de CRM MCP 2.3.0. Consultá el [contrato de campañas](plugins/crm/skills/padma-crm/references/mcp-operations.md#email-campaigns);
 - listar conversaciones de WhatsApp Business, leer su historial sin marcarlas como leídas y consultar nuevos mensajes entrantes en líneas habilitadas para MCP (CRM MCP 2.2.0);
 - responder con texto en conversaciones existentes, agregar o quitar reacciones y consultar el estado de envío y entrega, según los permisos y la ventana de respuesta de 24 horas. Consultá el [contrato de WhatsApp Business](plugins/crm/skills/padma-crm/references/mcp-operations.md#whatsapp-business).
 - crear comentarios visibles para la cuenta en el contacto seleccionado;
