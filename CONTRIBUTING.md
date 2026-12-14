@@ -21,6 +21,19 @@ de Codex usa una fuente local estructurada; Claude Code usa rutas relativas
 como `"./plugins/<nombre>"`. Los dos deben apuntar al mismo directorio de
 plugin.
 
+## Paquetes portables
+
+Para CRM, Learn y Money, guardá los manifiestos de Agent Plugins en
+`portable/<nombre>/`. Codex prioriza el `plugin.json` de la raíz y rechaza
+las extensiones OAuth de `mcp.json` si las encuentra en el paquete nativo.
+Ambos marketplaces instalan directamente desde `plugins/<nombre>/`.
+
+Ejecutá `rbenv exec ruby script/package_portable.rb` para generar los ZIP
+en `output/portable/`. Cada archivo incluye los dos manifiestos portables,
+las skills y los íconos del producto. Si agregás otro tipo de recurso,
+actualizá la lista de archivos del script. Mantené la misma versión en los
+tres manifiestos y verificá los ZIP antes de publicarlos.
+
 ## Agregar una skill independiente
 
 Usá `skills/<nombre>/SKILL.md` cuando el workflow no necesite MCP, apps, hooks ni otros componentes de un plugin. La descripción debe indicar con claridad cuándo debe activarse y las instrucciones deben enlazar solo las referencias necesarias.
@@ -42,7 +55,7 @@ publicar:
 ```bash
 rbenv exec ruby test/marketplace_compatibility_test.rb
 
-find .agents .claude-plugin plugins -name '*.json' -print0 |
+find .agents .claude-plugin plugins portable -name '*.json' -print0 |
   xargs -0 -n1 jq empty
 
 rbenv exec ruby -rpsych -e \

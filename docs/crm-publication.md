@@ -4,7 +4,7 @@ Estado: preparación local. No enviado ni aprobado. Los casos incluidos son espe
 
 ## Plan y criterios de avance
 
-1. Preparar paquete: `plugins/crm/plugin.json`, `mcp.json` y `skills/`. Nombre público PADMA CRM; conservar el identificador `crm` para compatibilidad. Versión de preparación 0.3.6. Preservar los cambios previos del checkout.
+1. Ejecutar `rbenv exec ruby script/package_portable.rb` y revisar el ZIP de CRM en `output/portable/`. Conservar el nombre público PADMA CRM y el identificador `crm`.
 2. Completar ficha: confirmar URLs públicas de privacidad y soporte, términos si corresponden, identidad del editor, recursos gráficos requeridos por el portal y países de distribución. No inventar URLs ni políticas. Los campos ausentes siguen pendientes.
 3. Revisar servidor: datos restringidos (en particular documentos gubernamentales), permisos por cuenta, esquemas, errores y las tres anotaciones explícitas de cada herramienta. Una instrucción en la skill no reemplaza controles del servidor. Resolver hallazgos antes de presentar el paquete.
 4. Preparar cuenta demo dedicada con datos sintéticos y acceso inmediato para revisores, sin MFA, códigos por email/SMS ni redes privadas. Mantener las credenciales fuera del repositorio y del ZIP; cargarlas solo en Review details.
@@ -26,7 +26,7 @@ Estado: preparación local. No enviado ni aprobado. Los casos incluidos son espe
 
 Ejecutar `rbenv exec ruby test/marketplace_compatibility_test.rb`, validar JSON/YAML y enlaces, y `git diff --check`.
 
-Paquete portable: incluir únicamente `plugin.json`, `mcp.json` y `skills/` desde `plugins/crm/`, sin carpeta contenedora, credenciales, `.git`, archivos locales o plugins Money/PADMA. El ZIP de preparación no es todavía un paquete listo para enviar: faltan datos de ficha, prueba real, video y resolución de hallazgos.
+Paquete portable: incluir `plugin.json` y `mcp.json` desde `portable/crm/`, junto con `skills/` y el ícono de `assets/` desde `plugins/crm/`, sin carpeta contenedora, credenciales, `.git`, archivos locales o plugins Money/PADMA. El ZIP de preparación no es todavía un paquete listo para enviar: faltan datos de ficha, prueba real, video y resolución de hallazgos.
 
 ## Fuentes
 

@@ -3,6 +3,9 @@
 require "json"
 require "minitest/autorun"
 require "yaml"
+require "tmpdir"
+require "fileutils"
+require "open3"
 
 class MarketplaceCompatibilityTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -36,7 +39,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
 
       codex_manifest = read_json("plugins/#{name}/.codex-plugin/plugin.json")
       claude_manifest = read_json("plugins/#{name}/.claude-plugin/plugin.json")
-      portable_manifest = read_json("plugins/#{name}/plugin.json")
+      portable_manifest = read_json("#{portable_dir(name)}/plugin.json")
 
       assert_equal name, claude_manifest.fetch("name")
       assert_equal codex_manifest.fetch("version"), claude_manifest.fetch("version")
@@ -57,7 +60,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
       assert_portable_skills(name)
 
       native_mcp_path = File.join(ROOT, "plugins", name, ".mcp.json")
-      portable_mcp_path = File.join(ROOT, "plugins", name, "mcp.json")
+      portable_mcp_path = File.join(ROOT, portable_dir(name), "mcp.json")
 
       if File.file?(native_mcp_path)
         assert_equal "./.mcp.json", claude_manifest.fetch("mcpServers")
@@ -70,9 +73,38 @@ class MarketplaceCompatibilityTest < Minitest::Test
     end
   end
 
+  def test_native_packages_do_not_shadow_the_client_manifests
+    %w[crm money learn].each do |name|
+      %w[plugin.json mcp.json].each do |file|
+        refute_path_exists File.join(ROOT, "plugins", name, file)
+      end
+      server = read_json("plugins/#{name}/.mcp.json").fetch("mcpServers").fetch(name)
+      assert_equal "http", server.fetch("type")
+      assert_equal %w[type url], server.keys.sort
+      assert_equal "./.mcp.json", read_json("plugins/#{name}/.codex-plugin/plugin.json").fetch("mcpServers")
+    end
+  end
+
+
+  def test_portable_archives_contain_the_shared_skills_and_only_portable_metadata
+    Dir.mktmpdir do |dir|
+      FileUtils.cp_r(%w[plugins portable script].map { |path| File.join(ROOT, path) }, dir)
+      assert system(RbConfig.ruby, File.join(dir, "script/package_portable.rb"), out: File::NULL)
+      %w[crm learn money].each do |name|
+        version = read_json("portable/#{name}/plugin.json").fetch("version")
+        zip = File.join(dir, "output/portable/#{name}-#{version}.zip")
+        entries, status = Open3.capture2("unzip", "-Z1", zip)
+        assert status.success?
+        shared = Dir.glob("{skills,assets}/**/*", base: File.join(ROOT, "plugins", name))
+                    .select { |path| File.file?(File.join(ROOT, "plugins", name, path)) }
+        assert_equal (shared + %w[plugin.json mcp.json]).sort, entries.lines.map(&:chomp).sort
+      end
+    end
+  end
+
   def test_remote_padma_plugins_declare_oauth_for_openai_hosts
     %w[crm money learn].each do |name|
-      server = read_json("plugins/#{name}/mcp.json").fetch("mcpServers").fetch(name)
+      server = read_json("portable/#{name}/mcp.json").fetch("mcpServers").fetch(name)
       assert_equal "oauth", server.dig("extensions", "com.openai", "auth", "type")
       next unless name == "crm"
 
@@ -95,7 +127,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
   end
 
   def test_crm_review_and_publication_metadata_match_portable_package
-    portable = read_json("plugins/crm/plugin.json").fetch("extensions").fetch("com.openai")
+    portable = read_json("portable/crm/plugin.json").fetch("extensions").fetch("com.openai")
     codex = read_json("plugins/crm/.codex-plugin/plugin.json")
 
     assert_equal portable.fetch("interface"), codex.fetch("interface")
@@ -105,6 +137,10 @@ class MarketplaceCompatibilityTest < Minitest::Test
   end
 
   private
+
+  def portable_dir(name)
+    %w[crm learn money].include?(name) ? "portable/#{name}" : "plugins/#{name}"
+  end
 
   def read_json(path)
     JSON.parse(File.read(File.join(ROOT, path)))
@@ -130,7 +166,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
 
   def assert_portable_mcp(plugin_name)
     native = read_json("plugins/#{plugin_name}/.mcp.json")
-    portable = read_json("plugins/#{plugin_name}/mcp.json")
+    portable = read_json("#{portable_dir(plugin_name)}/mcp.json")
 
     assert_equal AGENT_PLUGIN_MCP_SCHEMA, portable.fetch("$schema")
     assert_empty portable.keys - %w[$schema mcpServers]

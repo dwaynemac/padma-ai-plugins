@@ -13,8 +13,10 @@ delgados: describen conexiones, contexto y workflows seguros.
 
 - `.agents/plugins/marketplace.json`: catálogo público para Codex.
 - `.claude-plugin/marketplace.json`: catálogo público para Claude Code.
-- `plugins/<nombre>/plugin.json`: manifiesto portable de Agent Plugins.
-- `plugins/<nombre>/mcp.json`: servidores MCP portables de Agent Plugins,
+- Para CRM, Learn y Money usá `portable/<nombre>/` para los dos manifiestos
+  portables. Para los demás se mantienen en `plugins/<nombre>/`.
+- `plugin.json`: manifiesto portable de Agent Plugins.
+- `mcp.json`: servidores MCP portables de Agent Plugins,
   cuando corresponda.
 - `plugins/<nombre>/.codex-plugin/plugin.json`: manifiesto publicado para Codex.
 - `plugins/<nombre>/.claude-plugin/plugin.json`: manifiesto publicado para
@@ -33,8 +35,8 @@ delgados: describen conexiones, contexto y workflows seguros.
 
 - Mantené cada plugin publicado conforme a la especificación portable de
   [Agent Plugins](https://agent-plugins.org/).
-- Tratá `plugins/<nombre>/plugin.json`, `plugins/<nombre>/skills/` y, cuando el
-  plugin sea dueño de una conexión MCP, `plugins/<nombre>/mcp.json` como el
+- Tratá `plugin.json`, `plugins/<nombre>/skills/` y, cuando el
+  plugin sea dueño de una conexión MCP, `mcp.json` como el
   contrato portable canónico. Usá los nombres, ubicaciones, schemas y
   transportes definidos por la versión de Agent Plugins declarada en esos
   archivos.
@@ -136,7 +138,7 @@ rbenv exec ruby test/marketplace_compatibility_test.rb
 Validá todos los JSON:
 
 ```bash
-find .agents .claude-plugin plugins -name '*.json' -print0 |
+find .agents .claude-plugin plugins portable -name '*.json' -print0 |
   xargs -0 -n1 jq empty
 ```
 

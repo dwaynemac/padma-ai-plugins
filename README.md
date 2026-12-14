@@ -35,10 +35,13 @@ Este repositorio publica catálogos específicos para cada cliente. Ambos
 instalan los mismos plugins, skills y conexiones MCP con las aplicaciones de
 PADMA.
 
-Cada directorio bajo `plugins/` también publica el contrato portable de
-[Agent Plugins 1.0](https://agent-plugins.org/) mediante un `plugin.json`, sus
-skills y, para los plugins de producto, un `mcp.json`. Esta superficie convive
-con los manifiestos y marketplaces específicos de Codex y Claude Code.
+Para instalar CRM, Learn o Money en Codex o Claude Code, elegí el plugin
+en el marketplace y autorizá el acceso cuando se abra OAuth. El plugin
+incluye la dirección del servidor MCP. Si ya lo tenías instalado, actualizalo
+y abrí una sesión nueva.
+
+Para otros clientes compatibles con [Agent Plugins 1.0](https://agent-plugins.org/),
+generamos [paquetes portables](CONTRIBUTING.md#paquetes-portables) con las mismas skills.
 
 ## Instalar el marketplace en Codex
 
@@ -516,6 +519,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 .agents/plugins/marketplace.json   catálogo de Codex
 .claude-plugin/marketplace.json    catálogo de Claude Code
 plugins/                           plugins instalables
+portable/                          manifiestos portables de CRM, Learn y Money
   padma/
     .codex-plugin/plugin.json      manifiesto de Codex
     .claude-plugin/plugin.json     manifiesto de Claude Code
