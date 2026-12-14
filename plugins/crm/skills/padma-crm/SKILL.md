@@ -193,6 +193,8 @@ Use the WhatsApp tools to send replies and change reactions. Use CRM communicati
 
 ## Manage Operations projects, tasks, and activity
 
+For a CRM task URL, read `/accounts/{account_name}/operations/tasks/{task_id}` from the path. Ignore query parameters and fragments. For example, `/accounts/demo/operations/tasks/42?read_notification_id=99` gives `account_name=demo` and `task_id=42`. Verify the account with `list_accounts` before using it.
+
 Para revisar vencimientos, responsables y bloqueos del equipo, usá
 [Pendientes del equipo](../pendientes-del-equipo/SKILL.md).
 
