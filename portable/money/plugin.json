@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "money",
-  "version": "0.1.18+codex.20261214131642",
-  "description": "Consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months.",
+  "version": "0.1.19+codex.20261215142530",
+  "description": "Consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including monthly plan expectations and provider-based exchange rate refreshes.",
   "author": {
     "name": "HARAPPA srl"
   },

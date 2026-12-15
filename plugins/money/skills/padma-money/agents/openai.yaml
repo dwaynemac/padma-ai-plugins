@@ -1,7 +1,7 @@
 interface:
   display_name: "PADMA Money"
-  short_description: "Consultar saldos y ajustar expectativas mensuales en Money"
-  default_prompt: "Usá $padma-money para consultar saldos por fecha, buscar planes con deuda o revisar y ajustar lo previsto para un mes de un plan."
+  short_description: "Consultar saldos y cotizaciones y ajustar planes en Money"
+  default_prompt: "Usá $padma-money para consultar saldos por fecha, comparar o actualizar cotizaciones mensuales con el proveedor, buscar planes con deuda o revisar y ajustar lo previsto para un mes de un plan."
 
 dependencies:
   tools:
