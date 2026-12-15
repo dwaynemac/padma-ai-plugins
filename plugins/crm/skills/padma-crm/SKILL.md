@@ -105,6 +105,12 @@ Use `get_contact_history` in the selected account. For a contact in a DeROSE acc
 8. Expect every matching account-owned property value in `properties`, not only the primary one. A selected type or definition with no value returns an empty array.
 9. For a `Contact` definition, use only the nested `related_contact.padma_id` and `friendly_name`. CRM omits relationships whose target is not connected to the selected account.
 
+## Check last attendance
+
+For a student's last participation, last class, or days absent, use CRM `last_seen_at` (Última asistencia) in the selected account. It records live or in-person attendance. Use `search_contacts` with the [attendance filters](references/contacts.md#last-attendance) for groups and `get_contact` for exact dates. Report missing dates as unknown.
+
+For these requests, consult `learn_activity_summary` only if the user explicitly asks for it or needs details about video classes. Report on-demand activity separately and keep `last_seen_at` as the attendance date.
+
 ## Inspect Learn activity
 
 1. Resolve the contact in the selected account with a current `padma_id`.

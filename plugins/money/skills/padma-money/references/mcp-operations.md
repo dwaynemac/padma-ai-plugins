@@ -92,6 +92,9 @@ It accepts no arguments and returns only locally usable Businesses authorized by
 - `get_business_context`
 - `list_accounts`
 - `get_account_balance`
+- `search_exchange_rates`
+- `get_exchange_rate`
+- `quote_exchange_rate`
 - `search_categories`
 - `search_contacts`
 - `search_movements`
@@ -119,6 +122,15 @@ Selection guidance:
 - Use `category_subtotals` for category totals instead of summing a partially paginated movement page.
 - Use `analyze_movements` for deterministic trends, variance, uncategorized items, aging, probable duplicates, outliers, and reporting-month mismatches.
 - Use `search_plans` for forecast records and `search_recurrent_movements` for rules that create realized movements. Do not confuse the two.
+
+### Cotizaciones mensuales
+
+Conservá el mismo `business_id` en todo el recorrido. Leé `exchange_rates` en la búsqueda y `exchange_rate` en la consulta individual y la actualización. Usá `conversion_rate` como decimal por unidad de origen, incluso cuando `inverted` sea verdadero. El resultado ya está orientado en el sentido solicitado. Distinguí la tasa mensual de la que figura en una transferencia.
+
+- `search_exchange_rates` devuelve hasta 12 meses sin paginación. Indicá el período con `from` y `to` en formato `YYYY-MM-DD`. Podés filtrar por `from_currency` y `to_currency`. Usá `include_missing: true` para detectar faltantes entre las monedas de las cuentas.
+- `get_exchange_rate` consulta el valor guardado para `month` (`YYYY-MM`), `from_currency` y `to_currency`. Admite el par inverso. Si recibís `status: missing`, informalo sin sustituirlo por el de otro mes.
+- `quote_exchange_rate` consulta al proveedor con el mismo mes y par sin guardar el resultado. Tanto la consulta al proveedor como la actualización admiten el mes actual y los anteriores. Compará `quote.conversion_rate` con `exchange_rate.conversion_rate` en el mismo sentido. Si `quote.status` es `unavailable`, informá que el proveedor no devolvió una cotización válida y detené la actualización.
+- `refresh_exchange_rate` vuelve a consultar al proveedor y guarda su valor para ese mes y par, incluso si faltaba la cotización. Enviá un UUID en `request_id` y el último `updated_at` de `get_exchange_rate` en `expected_updated_at` (obligatorio, con valor `null` si faltaba la cotización). El valor puede variar desde la consulta previa. Si el proveedor no devuelve un valor válido, la escritura falla con `validation_failed` y `details.reason: quote_unavailable`. Respetá los períodos bloqueados. No se admiten valores manuales.
 
 ### Saldo de cuenta en `get_account_balance`
 
@@ -187,6 +199,7 @@ The aging finding is `aged_unsettled`: it flags movements older than the configu
 
 ### Writes
 
+- `refresh_exchange_rate`
 - `create_movement`, `update_movement`, `delete_movement`
 - `prorate_movement`, `subdivide_movement`, `revert_split`
 - `create_category`, `update_category`
@@ -195,7 +208,7 @@ The aging finding is `aged_unsettled`: it flags movements older than the configu
 - `create_plan`, `update_plan`, `update_plan_month_expectation`
 - `create_automation_rule`, `update_automation_rule`
 
-The implemented MCP exposes thirty-six tools: `list_businesses` plus thirty-five Business-contextual tools. `delete_movement` performs a recoverable soft delete. `delete_recurrent_movement` permanently removes one recurrent rule while preserving movements it already generated. `revert_split` atomically restores one split's original movement and removes all unchanged targets. The MCP does not expose general movement restoration, physical deletion beyond recurrent movement rules, deletion of other record types, batch mutation, import, contact mutation, automatic bank-statement reconciliation, or the monthly budget report.
+The implemented MCP exposes forty tools: `list_businesses` plus thirty-nine Business-contextual tools. `delete_movement` performs a recoverable soft delete. `delete_recurrent_movement` permanently removes one recurrent rule while preserving movements it already generated. `revert_split` atomically restores one split's original movement and removes all unchanged targets. The MCP does not expose general movement restoration, physical deletion beyond recurrent movement rules, deletion of other record types, batch mutation, import, contact mutation, automatic bank-statement reconciliation, or the monthly budget report.
 It also does not expose dedicated payable, receivable, or projected-cash-flow tools. Account balances at a date are available through `get_account_balance`. Category tools expose the configured monthly budget only; never claim that this is the report or that unsupported outputs are directly available.
 
 ## Shared contracts
@@ -209,7 +222,7 @@ It also does not expose dedicated payable, receivable, or projected-cash-flow to
 - `request_id` is a client-generated UUID for durable write idempotency.
 - `expected_updated_at` is the latest ISO 8601 timestamp from a read and protects updates, deletion, proration, and subdivision with optimistic concurrency.
 - `revert_split` requires the exact `expected_movements` list returned by `get_split`, containing every target `id` and `updated_at`. A changed, deleted, added, duplicated, or omitted target produces `conflict`.
-- Search responses are cursor-paginated. Default and maximum page sizes may vary by tool.
+- Search responses except `search_exchange_rates` are cursor-paginated. Default and maximum page sizes may vary by tool.
 - Nullable `search_contacts` enrichments are independent: a missing teacher, Learn ID, LTV, or current plan does not establish that any of the others is missing.
 - `search_contacts.padma_id` and `search_movements.contact_padma_id` are exact matches. An unknown `search_contacts.padma_id` returns an empty collection; an unknown or out-of-Business `contact_padma_id` returns `not_found`.
 - `search_movements.category_tree_ids` is an array of category roots from the selected Business. Each root includes itself and all descendants; an unknown or out-of-Business root returns `not_found`.

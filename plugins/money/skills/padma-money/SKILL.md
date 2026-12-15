@@ -1,6 +1,6 @@
 ---
 name: padma-money
-description: Use PADMA Money through its remote MCP server to inspect accounts and their balances at a date, categories and their monthly budgets, contacts, movements and their splits, financial reports, recurrent movements, plans with payment debt over a bounded monthly range, and automation rules. Edit expectations for individual plan months or create, update, prorate, subdivide, revert splits, soft-delete movements, or delete recurrent movement rules safely. Use for requests such as cuanto gastamos, ingresos del mes, flujo de caja, compara periodos, revisa pagos, configura un presupuesto de categoria, registra un gasto, corrige, categoriza, divide, prorratea o elimina un movimiento, elimina una recurrencia, revierte una division, concilia una cuenta, detecta anomalias, or otherwise consults or manages an organization's financial information stored in Money.
+description: Use PADMA Money through its remote MCP server to inspect accounts and their balances at a date, categories and their monthly budgets, contacts, movements and their splits, financial reports, recurrent movements, plans with payment debt over a bounded monthly range, and automation rules. Compare monthly exchange rates and refresh them from the provider. Edit expectations for individual plan months or create, update, prorate, subdivide, revert splits, soft-delete movements, or delete recurrent movement rules safely. Use for requests such as cuanto gastamos, ingresos del mes, flujo de caja, compara periodos, revisa pagos, configura un presupuesto de categoria, registra un gasto, corrige, categoriza, divide, prorratea o elimina un movimiento, elimina una recurrencia, revierte una division, concilia una cuenta, detecta anomalias, or otherwise consults or manages an organization's financial information stored in Money.
 ---
 
 # Use Money MCP
@@ -37,6 +37,12 @@ Para preparar una lista de alumnos y meses vencidos impagos, usá [Revisión de 
 11. Present monetary values in human units with their currency while retaining exact integer cents when precision matters.
 12. State the business or account scope, period, date basis, currency, filters, and material exclusions.
 13. Separate MCP-confirmed facts from interpretation or recommendations. Do not label derived output as an official accounting statement.
+
+## Cotizaciones mensuales
+
+Usá `search_exchange_rates` para revisar un período y `get_exchange_rate` para consultar un par en un mes. Compará con el proveedor mediante `quote_exchange_rate` sin guardar cambios. Mostrá siempre el sentido de la conversión.
+
+Para actualizar o completar una cotización, mostrá el negocio, mes, par, valor guardado o faltante y valor del proveedor. Tras la confirmación, usá `refresh_exchange_rate` y verificá el resultado con `get_exchange_rate`. Seguí el [contrato de cotizaciones](references/mcp-operations.md#cotizaciones-mensuales).
 
 ## Saldo de una cuenta por fecha
 

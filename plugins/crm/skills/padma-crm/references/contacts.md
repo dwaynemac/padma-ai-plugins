@@ -110,6 +110,10 @@ Call `list_custom_property_definitions` before selecting a custom label. This wr
 
 The operation is idempotent after CRM normalization. Report the returned property and status: `created`, `existing`, `birthday_assigned`, `birthday_unchanged`, or `birthday_preserved_as_custom`. A conflicting incoming birthday is preserved as a custom value and does not replace the contact's canonical birthday.
 
+## Last attendance
+
+Use `last_seen_at` from `get_contact` for the selected account. For example, to find students absent for more than ten days, use `search_contacts` with `status: "student"` and `last_seen_days_ago_gt: 10`. Preserve the requested teacher filter. Use `last_seen_at_gte` and `last_seen_at_lte` for inclusive calendar bounds. Learn's `last_live_or_in_person_checkin_at` spans schools and can differ from the CRM date.
+
 ## Learn activity summary
 
 Use `get_contact` with `response_fields: ["learn_activity_summary"]` only for a `padma_id` confirmed in the selected account. For several contacts, use the same selector with `search_contacts`. Each returned contact includes the latest normalized Learn snapshot stored on that account-contact relationship, including available attendance, activity-change, cancellation, last-seen, and churn-risk signals.

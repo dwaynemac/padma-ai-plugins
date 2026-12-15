@@ -330,6 +330,7 @@ Conecta el agente con [PADMA Money](https://money.derose.app/) mediante su servi
 Permite:
 
 - descubrir y seleccionar entre los negocios autorizados por OAuth;
+- revisar [cotizaciones mensuales](plugins/money/skills/padma-money/references/mcp-operations.md#cotizaciones-mensuales), detectar faltantes, comparar valores con el proveedor y guardarlos con confirmación;
 - consultar saldos de cuentas al cierre de una fecha, en la zona horaria del negocio y la moneda de cada cuenta;
 - consultar cuentas, categorías, contactos enriquecidos con docente, Learn ID, LTV y plan actual, y movimientos;
 - identificar planes con o sin deuda de pagos en un rango mensual inclusivo de hasta 36 meses, incluidos planes ya terminados;
@@ -460,6 +461,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 
 ### Money
 
+- “Compará la cotización de USD a ARS de noviembre con la del proveedor sin guardar cambios.”
 - “Mostrame el saldo de la cuenta Caja al cierre del 31 de octubre de 2026.”
 - “Mostrame los planes con deuda de pagos de enero a marzo de 2026, incluidos los que ya terminaron.”
 - “Buscá este contacto y mostrame su docente, Learn ID, LTV y plan actual.”
