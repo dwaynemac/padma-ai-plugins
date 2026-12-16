@@ -23,7 +23,21 @@ Dir.chdir(root) do
         system("zip", "-qX", zip, *files, exception: true)
       end
       File.rename(zip, archive)
+      puts archive
+
+      # OpenAI requires server extensions that the Agent Plugins 1.0 schema rejects.
+      auth = File.join(metadata, "openai-auth.json")
+      next unless File.file?(auth)
+
+      mcp = JSON.parse(File.read(File.join(metadata, "mcp.json")))
+      server = mcp.fetch("mcpServers").fetch(name)
+      server["extensions"] = {"com.openai" => {"auth" => JSON.parse(File.read(auth))}}
+      File.write(File.join(tmp, "mcp.json"), JSON.pretty_generate(mcp) + "\n")
+      FileUtils.cp(archive, zip)
+      system("zip", "-qX", zip, "mcp.json", chdir: tmp, exception: true)
+      openai = File.join(output, "#{name}-#{version}-openai.zip")
+      File.rename(zip, openai)
+      puts openai
     end
-    puts archive
   end
 end

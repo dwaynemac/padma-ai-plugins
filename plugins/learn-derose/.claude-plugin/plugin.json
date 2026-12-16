@@ -1,0 +1,18 @@
+{
+  "name": "learn-derose",
+  "version": "0.1.1",
+  "description": "Consultá las clases de tus escuelas en Learn DeROSE, revisá tus reservas y reservá o cancelá tu lugar con tu cuenta de alumno.",
+  "author": {
+    "name": "HARAPPA srl"
+  },
+  "homepage": "https://learn.derose.app/",
+  "repository": "https://github.com/dwaynemac/padma-ai-plugins",
+  "keywords": [
+    "derose",
+    "clases",
+    "reservas",
+    "alumnos"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

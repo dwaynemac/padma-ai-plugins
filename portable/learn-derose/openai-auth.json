@@ -1,0 +1,15 @@
+{
+  "type": "oauth",
+  "client": {
+    "mode": "provided",
+    "clientId": "_h5oTzi7BTCUzySZ5ks93wi-aTMCZB4tOWk8XFifqYA",
+    "tokenEndpointAuthMethod": "none"
+  },
+  "authorizationUrl": "https://learn.derose.app/oauth/authorize",
+  "tokenUrl": "https://learn.derose.app/oauth/token",
+  "baseScopes": [
+    "bookings:read",
+    "bookings:write"
+  ],
+  "resource": "https://learn.derose.app/mcp/student"
+}
