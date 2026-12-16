@@ -9,6 +9,7 @@ require "open3"
 
 class MarketplaceCompatibilityTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
+  PORTABLE_PLUGINS = %w[crm learn learn-derose money].freeze
   AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
   AGENT_PLUGIN_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
   PORTABLE_MANIFEST_FIELDS = %w[
@@ -74,7 +75,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
   end
 
   def test_native_packages_do_not_shadow_the_client_manifests
-    %w[crm money learn].each do |name|
+    PORTABLE_PLUGINS.each do |name|
       %w[plugin.json mcp.json].each do |file|
         refute_path_exists File.join(ROOT, "plugins", name, file)
       end
@@ -90,7 +91,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
     Dir.mktmpdir do |dir|
       FileUtils.cp_r(%w[plugins portable script].map { |path| File.join(ROOT, path) }, dir)
       assert system(RbConfig.ruby, File.join(dir, "script/package_portable.rb"), out: File::NULL)
-      %w[crm learn money].each do |name|
+      PORTABLE_PLUGINS.each do |name|
         version = read_json("portable/#{name}/plugin.json").fetch("version")
         zip = File.join(dir, "output/portable/#{name}-#{version}.zip")
         entries, status = Open3.capture2("unzip", "-Z1", zip)
@@ -98,17 +99,25 @@ class MarketplaceCompatibilityTest < Minitest::Test
         shared = Dir.glob("{skills,assets}/**/*", base: File.join(ROOT, "plugins", name))
                     .select { |path| File.file?(File.join(ROOT, "plugins", name, path)) }
         assert_equal (shared + %w[plugin.json mcp.json]).sort, entries.lines.map(&:chomp).sort
+        next unless name == "learn-derose"
+
+        openai = zip.delete_suffix(".zip") + "-openai.zip"
+        assert_equal entries.lines.sort, IO.popen(["unzip", "-Z1", openai], &:readlines).sort
+        mcp = read_json("portable/#{name}/mcp.json")
+        assert_equal mcp, JSON.parse(IO.popen(["unzip", "-p", zip, "mcp.json"], &:read))
+        mcp["mcpServers"][name]["extensions"] = {"com.openai" => {"auth" => read_json("portable/#{name}/openai-auth.json")}}
+        assert_equal mcp, JSON.parse(IO.popen(["unzip", "-p", openai, "mcp.json"], &:read))
       end
     end
   end
 
   def test_remote_padma_plugins_declare_oauth_for_openai_hosts
-    %w[crm money learn].each do |name|
+    PORTABLE_PLUGINS.each do |name|
       server = read_json("portable/#{name}/mcp.json").fetch("mcpServers").fetch(name)
-      assert_equal "oauth", server.dig("extensions", "com.openai", "auth", "type")
+      auth = name == "learn-derose" ? read_json("portable/learn-derose/openai-auth.json") : server.dig("extensions", "com.openai", "auth")
+      assert_equal "oauth", auth.fetch("type")
       next unless name == "crm"
 
-      auth = server.fetch("extensions").fetch("com.openai").fetch("auth")
       client = auth.fetch("client")
       assert_equal "provided", client.fetch("mode")
       assert_match(/\A[\w-]+\z/, client.fetch("clientId"))
@@ -118,6 +127,39 @@ class MarketplaceCompatibilityTest < Minitest::Test
       assert_equal "https://accounts.derose.app/oauth/authorize", auth.fetch("authorizationUrl")
       assert_equal "https://accounts.derose.app/oauth/token", auth.fetch("tokenUrl")
     end
+  end
+
+  def test_learn_derose_uses_only_the_student_server_and_booking_permissions
+    origin = "https://learn.derose.app"
+    servers = read_json("portable/learn-derose/mcp.json").fetch("mcpServers")
+    assert_equal ["learn-derose"], servers.keys
+    server = servers.fetch("learn-derose")
+    assert_equal "#{origin}/mcp/student", server.fetch("url")
+    assert_equal %w[type url], server.keys.sort
+    auth = read_json("portable/learn-derose/openai-auth.json")
+    assert_equal server.fetch("url"), auth.fetch("resource")
+    assert_equal "#{origin}/oauth/authorize", auth.fetch("authorizationUrl")
+    assert_equal "#{origin}/oauth/token", auth.fetch("tokenUrl")
+    assert_equal %w[bookings:read bookings:write], auth.fetch("baseScopes")
+    client = auth.fetch("client")
+    assert_equal "provided", client.fetch("mode")
+    assert_match(/\A[\w-]+\z/, client.fetch("clientId"))
+    assert_equal "none", client.fetch("tokenEndpointAuthMethod")
+    refute client.key?("clientSecret")
+
+    skill = YAML.safe_load_file(File.join(ROOT, "plugins/learn-derose/skills/learn-derose/agents/openai.yaml"))
+    tool = skill.fetch("dependencies").fetch("tools").fetch(0)
+    assert_equal servers.keys.first, tool.fetch("value")
+    assert_equal server.fetch("url"), tool.fetch("url")
+    metadata = read_json("portable/learn-derose/plugin.json").dig("extensions", "com.openai")
+    codex = read_json("plugins/learn-derose/.codex-plugin/plugin.json")
+    assert_equal metadata, codex.dig("extensions", "com.openai").merge("interface" => codex.fetch("interface"))
+    assert_equal "Learn DeROSE", metadata.dig("interface", "displayName")
+    cases = metadata.dig("review", "test_cases")
+    assert_equal 5, cases.fetch("positive").length
+    assert_equal 3, cases.fetch("negative").length
+    tools = cases.fetch("positive").flat_map { |item| item.fetch("tools_triggered").split(", ") }
+    assert_equal %w[book_class cancel_my_booking get_my_booking list_classes list_my_bookings], tools.uniq.sort
   end
 
   def test_ebooks_mcp_uses_endpoint_discovery
@@ -139,7 +181,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
   private
 
   def portable_dir(name)
-    %w[crm learn money].include?(name) ? "portable/#{name}" : "plugins/#{name}"
+    PORTABLE_PLUGINS.include?(name) ? "portable/#{name}" : "plugins/#{name}"
   end
 
   def read_json(path)

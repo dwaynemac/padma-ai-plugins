@@ -23,7 +23,11 @@ plugin.
 
 ## Paquetes portables
 
-Para CRM, Learn y Money, guardá los manifiestos de Agent Plugins en
+Para Learn DeROSE, el ZIP con sufijo `-openai.zip` incluye la configuración
+OAuth de `openai-auth.json` en el servidor MCP. El ZIP sin sufijo usa el
+esquema estándar de Agent Plugins 1.0, que no admite extensiones del servidor.
+
+Para CRM, PADMA Learn, Learn DeROSE y Money, guardá los manifiestos de Agent Plugins en
 `portable/<nombre>/`. Codex prioriza el `plugin.json` de la raíz y rechaza
 las extensiones OAuth de `mcp.json` si las encuentra en el paquete nativo.
 Ambos marketplaces instalan directamente desde `plugins/<nombre>/`.

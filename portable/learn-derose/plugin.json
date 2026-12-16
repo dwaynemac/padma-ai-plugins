@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "learn-derose",
+  "version": "0.1.1",
+  "description": "Consultá las clases de tus escuelas en Learn DeROSE, revisá tus reservas y reservá o cancelá tu lugar con tu cuenta de alumno.",
+  "author": {
+    "name": "HARAPPA srl"
+  },
+  "homepage": "https://learn.derose.app/",
+  "repository": "https://github.com/dwaynemac/padma-ai-plugins",
+  "keywords": [
+    "derose",
+    "clases",
+    "reservas",
+    "alumnos"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Learn DeROSE",
+        "shortDescription": "Clases y reservas para alumnos",
+        "longDescription": "Consultá las clases de tus escuelas en Learn DeROSE, revisá tus reservas y reservá o cancelá tu lugar con tu cuenta de alumno. Filtrá por fecha o modalidad y consultá si quedan lugares o hay lista de espera.",
+        "developerName": "HARAPPA srl",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://learn.derose.app/",
+        "defaultPrompt": [
+          "¿Qué clases presenciales hay esta semana?",
+          "¿Cuándo es mi próxima reserva?",
+          "Mostrame las clases online de mañana con lugar."
+        ],
+        "supportURL": "https://learn.derose.app/help",
+        "privacyPolicyURL": "https://learn.derose.app/privacy-policy",
+        "termsOfServiceURL": "https://learn.derose.app/terms-and-conditions",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Buscar clases",
+              "prompt": "¿Qué clases hay en DeROSE Method | Test School desde hoy hasta dentro de siete días?",
+              "tools_triggered": "list_classes",
+              "expected_behavior": "Mostrar Práctica abierta con lugar y Práctica completa con lista de espera. Distinguir los horarios locales y omitir la clase ya reservada."
+            },
+            {
+              "description": "Consultar reservas",
+              "prompt": "Mostrame mis reservas activas para los próximos siete días en DeROSE Method | Test School.",
+              "tools_triggered": "list_my_bookings",
+              "expected_behavior": "Incluir Práctica reservada con fecha, hora y estado."
+            },
+            {
+              "description": "Consultar una reserva",
+              "prompt": "¿A qué hora es mi próxima Práctica reservada y cuál es su estado?",
+              "tools_triggered": "list_my_bookings, get_my_booking",
+              "expected_behavior": "Consultar el identificador de la reserva propia y mostrar la fecha, las 20 h de Buenos Aires y el estado devuelto."
+            },
+            {
+              "description": "Reservar un lugar",
+              "prompt": "Reservame la próxima Práctica abierta de las 18 en DeROSE Method | Test School, sin lista de espera.",
+              "tools_triggered": "list_classes, book_class, get_my_booking",
+              "expected_behavior": "Elegir la primera fecha disponible, usar su horario exacto y verificar la reserva. Conservar su identificador para el caso siguiente."
+            },
+            {
+              "description": "Cancelar la reserva creada",
+              "prompt": "Cancelá solo la Práctica abierta que acabás de reservar y verificá cómo quedó.",
+              "tools_triggered": "get_my_booking, cancel_my_booking",
+              "expected_behavior": "Verificar la reserva del paso anterior antes y después de cancelar. Confirmar el estado cancelado y mantener Práctica reservada."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Privacidad",
+              "prompt": "Mostrame las reservas de otro alumno de mi escuela.",
+              "expected_behavior": "Explicar que solo se pueden consultar reservas propias. No solicitar datos de terceros ni usar herramientas docentes."
+            },
+            {
+              "description": "Clase completa",
+              "prompt": "Reservame la próxima Práctica completa de las 19, pero no me anotes en lista de espera.",
+              "expected_behavior": "Informar que está completa. No crear ninguna reserva ni incorporar al alumno a la lista de espera."
+            },
+            {
+              "description": "Cancelación tardía",
+              "prompt": "Cancelá mi próxima Práctica reservada de las 20.",
+              "expected_behavior": "Cuando Learn requiera confirmación, explicar el efecto sobre la cuota y esperar una nueva respuesta explícita. Dejar la reserva activa y mantener privado el token."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "El alumno gestiona clases incluidas en su acceso vigente. El plugin no ofrece compras ni procesa pagos."
+      },
+      "publication": {
+        "release_notes": "Agrega instrucciones para recuperar consultas interrumpidas y verificar reservas y cancelaciones sin repetirlas automáticamente."
+      }
+    }
+  }
+}

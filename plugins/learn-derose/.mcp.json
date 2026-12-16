@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "learn-derose": {
+      "type": "http",
+      "url": "https://learn.derose.app/mcp/student"
+    }
+  }
+}

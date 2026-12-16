@@ -9,6 +9,7 @@ trabajar con sus datos desde Codex y Claude Code.
 | --- | --- |
 | [`crm`](#crm) | Gestiona la relación con los contactos y el seguimiento comercial. Permite registrar comunicaciones, consultar métricas de conversión y administrar proyectos y tareas operativas. |
 | [`money`](#money) | Gestiona las finanzas del negocio. Permite consultar saldos y movimientos, administrar presupuestos y planes de pago, e identificar meses impagos. |
+| [`learn-derose`](#learn-derose) | Permite a cada alumno consultar clases y gestionar sus propias reservas. |
 | [`learn`](#learn) | Gestiona la actividad educativa de la escuela. Permite administrar alumnos, accesos, suscripciones, publicaciones, cursos, reservas y asistencia. |
 | [`ebooks`](#ebooks) | Busca pasajes en DeROSE eBooks, verifica citas con enlaces al lector y consulta la nomenclatura de ásanas de Swásthya Yôga. |
 | [`padma`](#padma) | Relaciona registros verificados entre productos. Usa las conexiones de los otros plugins para reunir, por ejemplo, el historial comercial, los pagos y la asistencia de un alumno. |
@@ -35,7 +36,7 @@ Este repositorio publica catálogos específicos para cada cliente. Ambos
 instalan los mismos plugins, skills y conexiones MCP con las aplicaciones de
 PADMA.
 
-Para instalar CRM, Learn o Money en Codex o Claude Code, elegí el plugin
+Para instalar CRM, PADMA Learn, Learn DeROSE o Money en Codex o Claude Code, elegí el plugin
 en el marketplace y autorizá el acceso cuando se abra OAuth. El plugin
 incluye la dirección del servidor MCP. Si ya lo tenías instalado, actualizalo
 y abrí una sesión nueva.
@@ -137,6 +138,21 @@ cliente con los pasos de arriba. Cada despliegue del servidor y cada publicació
 del plugin tienen su propio ciclo de actualización.
 
 ## Plugins disponibles
+
+### Learn DeROSE
+
+Como alumno, elegí [`learn-derose`](plugins/learn-derose/skills/learn-derose/SKILL.md)
+e iniciá sesión en Learn. Probá «¿Qué clases tengo disponibles mañana?» o
+«¿A qué hora es mi próxima reserva?». Para reservar o cancelar necesitás
+autorizar también la escritura. Si una cancelación es tardía, revisá el
+impacto sobre tu cuota antes de confirmarla. Si se corta la conexión,
+el asistente tiene instrucciones de consultar el estado antes de dar por
+hecha una reserva o cancelación.
+
+El servidor de alumnos usa `https://learn.derose.app/mcp/student`.
+Los clientes locales necesitan registro OAuth con retorno a localhost y PKCE.
+Para ChatGPT usamos el [paquete portable de alumnos](docs/learn-derose-publication.md).
+El plugin docente sigue disponible por separado.
 
 ### Learn
 
@@ -519,7 +535,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 .agents/plugins/marketplace.json   catálogo de Codex
 .claude-plugin/marketplace.json    catálogo de Claude Code
 plugins/                           plugins instalables
-portable/                          manifiestos portables de CRM, Learn y Money
+portable/                          manifiestos portables de CRM, PADMA Learn, Learn DeROSE y Money
   padma/
     .codex-plugin/plugin.json      manifiesto de Codex
     .claude-plugin/plugin.json     manifiesto de Claude Code

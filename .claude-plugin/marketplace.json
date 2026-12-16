@@ -12,6 +12,11 @@
       "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports."
     },
     {
+      "name": "learn-derose",
+      "source": "./plugins/learn-derose",
+      "description": "Consultá las clases de tus escuelas en Learn DeROSE, revisá tus reservas y reservá o cancelá tu lugar con tu cuenta de alumno."
+    },
+    {
       "name": "ebooks",
       "source": "./plugins/ebooks",
       "description": "Buscá y citá pasajes de DeROSE eBooks con enlaces al lector y consultá la nomenclatura de ásanas de Swásthya Yôga."

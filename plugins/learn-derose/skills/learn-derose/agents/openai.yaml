@@ -1,0 +1,12 @@
+interface:
+  display_name: "Learn DeROSE"
+  short_description: "Consultá tus clases y gestioná tus reservas"
+  default_prompt: "Usá $learn-derose para mostrarme las clases disponibles y mis reservas de esta semana."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "learn-derose"
+      description: "Clases y reservas de la cuenta de alumno de Learn DeROSE"
+      transport: "streamable_http"
+      url: "https://learn.derose.app/mcp/student"
