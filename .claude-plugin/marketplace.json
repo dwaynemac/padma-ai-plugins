@@ -24,7 +24,7 @@
     {
       "name": "money",
       "source": "./plugins/money",
-      "description": "Consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months."
+      "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months."
     },
     {
       "name": "crm",

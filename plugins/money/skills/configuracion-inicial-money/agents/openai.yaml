@@ -1,0 +1,12 @@
+interface:
+  display_name: "Configuración inicial de Money"
+  short_description: "Prepará las cuentas y categorías de tu escuela"
+  default_prompt: "Usá $configuracion-inicial-money para proponer las cuentas y categorías de mi escuela antes de crear nada."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "money"
+      description: "Servidor MCP remoto de PADMA Money"
+      transport: "streamable_http"
+      url: "https://money.derose.app/mcp"
