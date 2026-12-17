@@ -1,7 +1,7 @@
 {
   "name": "money",
-  "version": "0.1.19+codex.20261215142530",
-  "description": "Consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including monthly plan expectations and provider-based exchange rate refreshes.",
+  "version": "0.1.20+codex.20261217164601",
+  "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including monthly plan expectations and provider-based exchange rate refreshes.",
   "author": {
     "name": "HARAPPA srl"
   },
@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "Money",
     "shortDescription": "Consultá y administrá Money con MCP",
-    "longDescription": "Conecta Codex con los negocios autorizados de Money para consultar cuentas y sus saldos al cierre de una fecha en la zona horaria del negocio, categorías, sus árboles y presupuestos mensuales multimoneda, contactos por PADMA ID con docente, Learn ID, LTV y plan actual, movimientos y reportes, y realizar cambios financieros —incluido configurar presupuestos, dividir, revertir divisiones y eliminar movimientos o reglas recurrentes— con confirmación, idempotencia y verificación. También permite buscar planes con o sin deuda de pagos dentro de un rango mensual explícito de hasta 36 meses y ajustar lo previsto para un mes específico. Permite consultar cotizaciones mensuales, detectar faltantes y comparar o actualizar valores con el proveedor.",
+    "longDescription": "Guía a las escuelas en la configuración inicial de cuentas y categorías. Conecta Codex con los negocios autorizados de Money para consultar cuentas y sus saldos al cierre de una fecha en la zona horaria del negocio, categorías, sus árboles y presupuestos mensuales multimoneda, contactos por PADMA ID con docente, Learn ID, LTV y plan actual, movimientos y reportes, y realizar cambios financieros —incluido configurar presupuestos, dividir, revertir divisiones y eliminar movimientos o reglas recurrentes— con confirmación, idempotencia y verificación. También permite buscar planes con o sin deuda de pagos dentro de un rango mensual explícito de hasta 36 meses y ajustar lo previsto para un mes específico. Permite consultar cotizaciones mensuales, detectar faltantes y comparar o actualizar valores con el proveedor.",
     "developerName": "HARAPPA srl",
     "category": "Productivity",
     "capabilities": [
@@ -29,7 +29,7 @@
       "Mostrame el saldo de la cuenta Caja al cierre del 31 de octubre de 2026.",
       "Mostrame los planes con deuda de pagos de enero a marzo de 2026, incluidos los que ya terminaron.",
       "Listá los negocios de Money que tengo autorizados.",
-      "Listá mis cuentas y sus monedas.",
+      "Ayudame a configurar las primeras cuentas y categorías de mi escuela.",
       "Analizá los movimientos del último mes.",
       "Buscá los movimientos asociados a este PADMA ID.",
       "Buscá este contacto y mostrame su docente, Learn ID, LTV y plan actual.",

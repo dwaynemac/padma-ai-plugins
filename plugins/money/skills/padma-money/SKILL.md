@@ -7,6 +7,8 @@ description: Use PADMA Money through its remote MCP server to inspect accounts a
 
 Use the `money` MCP server as the only execution path for Money data. OAuth determines the Business allowlist; `business_id` only selects one Business from that authorized set.
 
+Para definir las primeras cuentas y categorías de una escuela, usá [Configuración inicial de Money](../configuracion-inicial-money/SKILL.md).
+
 Para preparar una lista de alumnos y meses vencidos impagos, usá [Revisión de mensualidades](../revision-de-mensualidades/SKILL.md).
 
 ## Prepare

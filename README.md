@@ -24,6 +24,7 @@ incluyen skills específicas que podés invocar con estos pedidos.
 | --- | --- | --- |
 | `crm` | [Seguimiento de pruebas](plugins/crm/skills/seguimiento-de-pruebas/SKILL.md) | «¿A quién conviene contactar hoy después de una clase de prueba?» |
 | `crm` | [Pendientes del equipo](plugins/crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
+| `money` | [Configuración inicial de Money](plugins/money/skills/configuracion-inicial-money/SKILL.md) | «Estamos empezando. Preguntame cómo funciona la escuela y proponé cuentas y categorías». |
 | `money` | [Revisión de mensualidades](plugins/money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |
 | `learn` | [Revisión de asistencia](plugins/learn/skills/revision-de-asistencia/SKILL.md) | «Compará las últimas dos semanas completas y decime qué clases u horarios revisar». |
 | `ebooks` | [Buscar y citar en DeROSE eBooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md) | «¿Qué dice DeRose sobre la relación entre la respiración y las emociones? Citá los pasajes con enlaces al lector». |
@@ -358,6 +359,8 @@ Permite:
 - prorratear gastos en meses sucesivos, subdividir movimientos y revertir esas divisiones de forma segura;
 - administrar cuentas, categorías y sus presupuestos mensuales en cualquiera de las monedas soportadas, movimientos recurrentes, planes y automatizaciones, incluida la eliminación segura de reglas recurrentes;
 - aplicar confirmación, idempotencia y verificación en operaciones de escritura.
+
+Para empezar, usá `$configuracion-inicial-money`. El agente pregunta cómo cobra y paga la escuela, qué saldos controla y qué quiere comparar al cierre. Revisa lo que ya existe y muestra cómo quedarían un cobro y un gasto. Solo crea las cuentas y categorías que confirmes.
 
 El plugin incluye la skill `padma-money`, que enseña al agente el modelo financiero de Money, sus workflows seguros y las limitaciones reales de las herramientas disponibles.
 
