@@ -19,6 +19,9 @@ description: Usar cuando un administrador de escuela o estudio quiera revisar me
    entran, consultalo con el usuario.
 3. Llamá a `search_plans` por cada mes y categoría del alcance, con
    `has_debt: true` y `from` y `to` en ese mismo mes, en formato `YYYY-MM-DD`.
+   Por defecto, Money excluye los meses anteriores al inicio del control de deuda.
+   Si te piden incluir también esos meses, agregá `include_historical_debt: true`
+   y aclaralo al presentar el resultado.
    Paginá con los mismos filtros. Una búsqueda de varios meses sólo confirma
    que hay al menos uno impago. Conservá los planes terminados que aparezcan y
    usá el resultado de Money para saber si el vencimiento ya pasó. Consultá el

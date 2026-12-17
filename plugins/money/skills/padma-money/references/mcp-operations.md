@@ -140,7 +140,10 @@ Agregá el `business_id` autorizado cuando corresponda. Una fecha inválida devu
 | --- | --- |
 | `from`, `to` | Strings de fecha ISO `YYYY-MM-DD`, siempre juntos. Se normalizan al mes y abarcan ambos meses completos. El mes de `from` debe ser anterior o igual al de `to`; máximo 36 meses inclusivos. |
 | `has_debt` | Booleano opcional. Tanto `true` como `false` requieren `from` y `to`. Omitirlo no filtra por deuda. |
+| `include_historical_debt` | Booleano opcional. Por defecto, `false`. Al filtrar por deuda, `true` incluye también los meses del rango anteriores al inicio del control de deuda de mensualidades. |
 | `active_on` | Conserva el filtro existente por fecha cuando se usa solo. Es incompatible con `from` o `to`. |
+
+El corte se aplica a los meses de la categoría de mensualidades y sus subcategorías, aunque el plan haya empezado antes. Las demás categorías conservan el rango completo. Un plan con deuda solo en meses excluidos puede aparecer con `has_debt: false`.
 
 El rango selecciona los planes activos en algún momento de esos meses, sin exigir que sigan activos hoy. `has_debt: true` conserva un plan cuando existe al menos un mes del rango cuyo vencimiento ya pasó en la zona horaria del negocio, el plan estaba activo en ese mes y `paid?` es falso para ese mes. Coincide con el reporte de planes impagos de la grilla. `has_debt: false` es el complemento dentro de los planes activos en el rango: también puede incluir planes cuyos únicos meses activos son futuros. No significa que todos sus pagos futuros ya estén hechos.
 
@@ -152,7 +155,7 @@ Ejemplos (agregá el `business_id` resuelto con `list_businesses` cuando corresp
 {"has_debt": true, "from": "2026-01-15", "to": "2026-03-20"}
 ```
 
-Busca deuda en enero, febrero y marzo completos. Un plan terminado en febrero puede aparecer si quedó impago un mes en el que estuvo activo.
+Busca deuda en enero, febrero y marzo completos, sujeto al corte de mensualidades. Un plan terminado en febrero puede aparecer si quedó impago un mes en el que estuvo activo.
 
 ```json
 {"has_debt": false, "from": "2026-01-01", "to": "2026-03-01"}
