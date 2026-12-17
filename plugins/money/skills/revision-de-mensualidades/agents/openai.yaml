@@ -1,7 +1,7 @@
 interface:
   display_name: "Revisión de mensualidades"
   short_description: "Revisá los meses vencidos impagos por alumno"
-  default_prompt: "Usá $revision-de-mensualidades para mostrarme qué alumnos tienen meses vencidos impagos y de qué meses se trata."
+  default_prompt: "Usá $revision-de-mensualidades para mostrarme qué alumnos tienen mensualidades vencidas impagas desde el inicio del control de deuda y de qué meses se trata."
 
 dependencies:
   tools:

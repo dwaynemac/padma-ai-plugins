@@ -373,6 +373,7 @@ aparte. Un mes activo impago cuenta desde el día siguiente al vencimiento en la
 zona horaria del negocio, o desde el segundo día del mes cuando el plan no tiene
 día de vencimiento configurado. `has_debt: false` devuelve el complemento entre
 los planes activos en el rango. Omitirlo permite buscar todos esos planes.
+Por defecto, el seguimiento de mensualidades respeta el mes de inicio del control de deuda de cada negocio. Para revisar también meses anteriores dentro del rango, usá `include_historical_debt: true`.
 El filtro devuelve planes y la revisión de mensualidades consulta cada mes
 para identificar los impagos. Consultá el [contrato completo y los ejemplos](plugins/money/skills/padma-money/references/mcp-operations.md#deuda-de-pagos-en-search_plans).
 
