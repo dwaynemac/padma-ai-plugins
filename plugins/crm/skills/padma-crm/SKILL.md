@@ -23,7 +23,7 @@ MCP 2.0.0 removes structured government-identifier filters, property types, and 
 
 For supported requests:
 
-1. Discover available `crm` tools and attempt the required MCP workflow first, starting with `list_accounts` when exposed. Missing tools are an availability limitation, not an authorization denial. Without an explicit browser request, explain the limitation and how to enable or reconnect MCP; do not switch execution paths automatically. If the user explicitly requests browser access, follow “Explicit browser access” below. Never substitute database access or another integration.
+1. Discover available `crm` tools and attempt the required MCP workflow first, starting with `list_accounts` when exposed. Missing tools are an availability limitation, not an authorization denial. If tools are missing, [check the existing MCP connection](#missing-crm-tools) before asking the user to reconnect. If still unavailable, explain the limitation and how to restore access. Do not switch execution paths automatically. If the user explicitly requests browser access, follow “Explicit browser access” below. Never substitute database access or another integration.
 2. For the MCP path, call `list_accounts` first. Treat it as the authoritative list for the current OAuth session. Steps 3–5 apply to this MCP path; use the UI scope checks below for explicitly requested browser access.
 3. If one account is authorized, use it automatically. If several are authorized, select an account explicitly identified by the user or ask which one to use. Never infer an account from unrelated context.
 4. Keep the selected `account_name` on every account-scoped call in the workflow.
@@ -33,6 +33,15 @@ For supported requests:
 8. Read [references/contacts.md](references/contacts.md) for contact searches, detail handling, and privacy rules.
 9. Read [references/learn-activity-summary.md](references/learn-activity-summary.md) before interpreting Learn activity deltas, flags, timestamps, or churn risk.
 10. Read [references/monthly-statistics.md](references/monthly-statistics.md) before answering metric, comparison, trend, or either funnel question.
+
+## Missing CRM tools
+
+Before requesting a new login, retry discovery through the same configured CRM MCP server and existing OAuth session. Use only the current client's authorized context and respect tool approval requirements.
+
+- **Codex** — Check `codex mcp list` for `crm`. If enabled, try the local Codex MCP client. Where supported, use `codex app-server` with `mcpServerStatus/list` to discover the server's tools and `mcpServer/tool/call` to call `list_accounts` on the authorized thread.
+- **Claude Code** — Check `claude mcp list` and look for CRM tools with Tool Search when available. If the server is disconnected or its tools are stale, use Reconnect for that server in the interactive `/mcp` menu. If only the user can operate the menu, ask for that step. Retry discovery and call `list_accounts`.
+
+A configured server or OAuth label alone does not verify access. After `list_accounts` succeeds, resume at step 3 of Prepare and verify the selected account with `get_account_context`. If only a specific tool is missing, report that gap. Request sign-in only when authentication is required. Never retry a denied action through another client or extract credentials.
 
 ## Explicit browser access
 
