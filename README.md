@@ -23,6 +23,7 @@ incluyen skills específicas que podés invocar con estos pedidos.
 | Plugin | Skill | Ejemplo |
 | --- | --- | --- |
 | `crm` | [Seguimiento de pruebas](plugins/crm/skills/seguimiento-de-pruebas/SKILL.md) | «¿A quién conviene contactar hoy después de una clase de prueba?» |
+| `crm` | [Configurar el asistente de WhatsApp](plugins/crm/skills/configurar-asistente-whatsapp/SKILL.md) | «Entrevistame para configurar el asistente de mi escuela y probemos el borrador en el simulador.» |
 | `crm` | [Pendientes del equipo](plugins/crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
 | `money` | [Configuración inicial de Money](plugins/money/skills/configuracion-inicial-money/SKILL.md) | «Estamos empezando. Preguntame cómo funciona la escuela y proponé cuentas y categorías». |
 | `money` | [Revisión de mensualidades](plugins/money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |

@@ -1,0 +1,12 @@
+interface:
+  display_name: "Configurar el asistente de WhatsApp"
+  short_description: "Prepará y probá instrucciones para tu escuela"
+  default_prompt: "Usá $configurar-asistente-whatsapp para entrevistarme sobre la atención de mi escuela y probar la propuesta en el simulador."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "crm"
+      description: "Servidor MCP remoto de PADMA CRM"
+      transport: "streamable_http"
+      url: "https://crm.derose.app/mcp"
