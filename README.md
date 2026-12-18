@@ -416,6 +416,7 @@ Permite:
 - crear comunicaciones idempotentes bajo el usuario autenticado;
 - corregir campos editables de una comunicación existente sin cambiar su contacto, autor ni metadatos de idempotencia;
 - consultar campañas de email, crear y editar borradores, enviar una prueba y confirmar un envío inmediato o programado cuando el servidor expone las herramientas de CRM MCP 2.3.0. Consultá el [contrato de campañas](plugins/crm/skills/padma-crm/references/mcp-operations.md#email-campaigns);
+- configurar y probar el [asistente de WhatsApp](plugins/crm/skills/padma-crm/references/mcp-operations.md#whatsapp-assistant) como administrador con CRM MCP 2.4.0. Podés ajustar las instrucciones, los datos de la escuela, las derivaciones y el público, y elegir el modo de cada línea. Activar respuestas automáticas requiere confirmar cada número;
 - listar conversaciones de WhatsApp Business, leer su historial sin marcarlas como leídas y consultar nuevos mensajes entrantes en líneas habilitadas para MCP (CRM MCP 2.2.0);
 - responder con texto en conversaciones existentes, agregar o quitar reacciones y consultar el estado de envío y entrega, según los permisos y la ventana de respuesta de 24 horas. Consultá el [contrato de WhatsApp Business](plugins/crm/skills/padma-crm/references/mcp-operations.md#whatsapp-business).
 - crear comentarios visibles para la cuenta en el contacto seleccionado;
@@ -512,6 +513,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 - “Registrá a Ana como prospect con este email y teléfono.”
 - “Guardá esta llamada saliente en el contacto que acabo de seleccionar.”
 - “Corregí el medio y la fecha de esta comunicación.”
+- “Probá cómo respondería el asistente de WhatsApp si alguien pide una clase de prueba. Mostrame el resultado sin guardar cambios.”
 - “Mostrame las conversaciones no leídas de WhatsApp Business de esta cuenta.”
 - “Mostrame los métodos de marketing de este contacto y en qué comunicación se registraron.”
 - “Agregá el método de marketing Instagram al contacto que seleccioné.”
