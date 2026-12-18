@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crm",
-  "version": "0.4.6",
-  "description": "Consult authorized PADMA CRM contacts, saved-list rules, tag and marketing method assignments, Operations project members and sections, multi-project task assignments, collaborators, recurrence, comments, and task change history, rankings, Learn links, properties, activity, statistics, WhatsApp Business conversations, and email campaigns, and safely create or update supported records through its remote MCP server. Prefer and attempt MCP first; CRM browser access requires an explicit user request and preserves authorization and data restrictions.",
+  "version": "0.5.0",
+  "description": "Consult authorized PADMA CRM contacts, saved-list rules, tag and marketing method assignments, Operations project members and sections, multi-project task assignments, collaborators, recurrence, comments, and task change history, rankings, Learn links, properties, activity, statistics, WhatsApp Business conversations, assistant settings and simulations, and email campaigns, and safely create or update supported records through its remote MCP server. Prefer and attempt MCP first; CRM browser access requires an explicit user request and preserves authorization and data restrictions.",
   "author": {
     "name": "HARAPPA srl"
   },
@@ -20,7 +20,7 @@
       "interface": {
         "displayName": "PADMA CRM",
         "shortDescription": "Contacts, tasks and campaigns",
-        "longDescription": "Search and manage contacts, commercial activity, projects, tasks, comments, and task change history in your authorized PADMA CRM accounts. Use saved lists, tags, marketing methods, supported properties, communications, and school statistics with your existing permissions. Prepare email campaigns and confirm immediate or scheduled sends. Read WhatsApp Business conversations and queue text replies or reactions on enabled lines. Government identifiers and identity documents are not supported through this plugin. Prioriza e intenta primero MCP. Para CRM, permite navegador solo ante solicitud explícita, con los mismos límites de cuenta, permisos, datos y confirmaciones.",
+        "longDescription": "Search and manage contacts, commercial activity, projects, tasks, comments, and task change history in your authorized PADMA CRM accounts. Use saved lists, tags, marketing methods, supported properties, communications, and school statistics with your existing permissions. Prepare email campaigns and confirm immediate or scheduled sends. Read WhatsApp Business conversations and queue text replies or reactions on enabled lines. School administrators can test and configure the WhatsApp assistant and choose a mode for each line. Government identifiers and identity documents are not supported through this plugin. Prioriza e intenta primero MCP. Para CRM, permite navegador solo ante solicitud explícita, con los mismos límites de cuenta, permisos, datos y confirmaciones.",
         "developerName": "HARAPPA srl",
         "category": "Productivity",
         "capabilities": [
@@ -96,11 +96,11 @@
         "commerce_description": "PADMA CRM administra contactos, actividad y tareas; no vende productos ni procesa pagos."
       },
       "publication": {
-        "release_notes": "Restores explicit user confirmation of the recipient, line and exact text before every WhatsApp send. Reactions also require confirmation.",
+        "release_notes": "Adds WhatsApp assistant settings, simulations and per-line modes for school administrators with CRM MCP 2.4.0. Direct sends and reactions still require confirmation.",
         "translations": {
           "es": {
             "subtitle": "Contactos, tareas y campañas",
-            "description": "Consultá y gestioná contactos, actividad comercial, proyectos y tareas de las cuentas de PADMA CRM que autorices. Buscá contactos y listas guardadas, organizá etiquetas, métodos de marketing y propiedades, registrá comunicaciones y coordiná tareas, secciones y conversaciones. Analizá estadísticas y seguimiento comercial. Prepará campañas de email y confirmá su envío inmediato o programado. Consultá conversaciones de WhatsApp Business y respondé con texto o reacciones en líneas habilitadas según tus permisos."
+            "description": "Consultá y gestioná contactos, actividad comercial, proyectos y tareas de las cuentas de PADMA CRM que autorices. Buscá contactos y listas guardadas, organizá etiquetas, métodos de marketing y propiedades, registrá comunicaciones y coordiná tareas, secciones y conversaciones. Analizá estadísticas y seguimiento comercial. Prepará campañas de email y confirmá su envío inmediato o programado. Consultá conversaciones de WhatsApp Business y respondé con texto o reacciones en líneas habilitadas según tus permisos. Si administrás la escuela, podés probar y configurar el asistente de WhatsApp y elegir el modo de cada línea."
           }
         }
       }

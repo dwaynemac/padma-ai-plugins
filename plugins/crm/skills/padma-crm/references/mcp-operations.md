@@ -98,6 +98,17 @@ subscribers at preview time. CRM evaluates the list again when the campaign
 runs. After confirmation or an uncertain response, check
 `get_mailing_campaign` for the latest status and delivery counts.
 
+## WhatsApp assistant
+
+CRM MCP 2.4.0 requires the selected account's `admin` role. Keep `account_name` on every call. Simulation and updates also require write capability.
+
+- `waba_get_assistant` returns `version`, `configured`, text limits, audience, active `lines` and `automatic_active`. When `configured` is false, the texts are unsaved defaults. Use only returned `connection_id` values.
+- `waba_simulate_assistant` takes a hypothetical `message` (up to 1,000 characters) and optional `overrides` containing any of the three text fields. The AI provider processes the test and CRM records usage. No settings are saved or messages sent. Report `action` (`reply`, `wait`, `handoff`), any `message`, `handoff_reason` and private `handoff_summary`. For the next turn pass the returned `history` with identical overrides. Start fresh after changing instructions, expiration (one hour), or null history (handoff or 12 turns). Respect the limit of 20 simulations per school per minute.
+- `waba_update_assistant` requires the latest `version`. Send changed fields at the top level. Each supplied text replaces its entire field. Preserve unrelated content. Use `instructions` for tone and approach, `school_information` for school facts, and `handoff_instructions` for escalation. The first and last must be nonblank. Follow the returned `limits`.
+- `eligible_contact_statuses` replaces the full list of `prospect`, `student` and/or `former_student`. An empty list excludes all known statuses. `include_unknown_contacts` is a separate boolean.
+- `line_modes` accepts only the lines to change, once each. Use `off` to disable, `observation` for private suggestions or `automatic` for live replies. For example, after explicit approval for line 23, include `"line_modes":[{"connection_id":23,"mode":"automatic"}],"confirmed_automatic_ids":[23]`. Confirm only numbers approved for activation.
+- On `stale_version`, read again and reconcile changes with the user. Never resubmit an old proposal with a fresh version blindly. On `validation_failed`, inspect the returned details and correct the input. Stop on `forbidden`.
+
 ## WhatsApp Business
 
 Check that the connected server exposes the required CRM MCP 2.2.0 tools.
