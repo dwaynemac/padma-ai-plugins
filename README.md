@@ -433,6 +433,10 @@ Permite:
 - revisar las cinco etapas actuales de seguimiento comercial y abrir la lista de contactos de cada etapa;
 - analizar el funnel histórico de procura, visitas, visitas perfil y matrículas durante un período.
 
+Por defecto, el plugin pide confirmar la línea, el destinatario y el texto antes de enviar. Con CRM MCP 2.4.0, un administrador puede abrir el chat en CRM y habilitar **Respuestas automáticas por MCP** solo para esa línea y ese destinatario. El permiso alcanza a quienes ya pueden enviar por MCP. Se revoca desde el mismo chat y no cancela los envíos ya en cola.
+
+Para responder automáticamente a mensajes nuevos necesitás configurar un agente que consulte la bandeja. Habilitar el permiso no inicia un bot. Las reacciones siempre requieren confirmación y el cliente puede pedir aprobaciones adicionales.
+
 El plugin incluye la skill `padma-crm`, que enseña al agente a preservar el
 aislamiento entre cuentas, paginar búsquedas, minimizar la exposición de datos
 personales y distinguir estadísticas faltantes de valores cero.
