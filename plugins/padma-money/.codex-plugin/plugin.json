@@ -1,6 +1,6 @@
 {
   "name": "padma-money",
-  "version": "0.1.24+codex.20261219123005",
+  "version": "0.1.25+codex.20261219123444",
   "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA MONEY businesses, including monthly plan expectations and provider-based exchange rate refreshes. Optionally compare Money data with separately authorized CRM and Learn sources.",
   "author": {
     "name": "HARAPPA srl"
@@ -16,6 +16,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "PADMA MONEY",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
     "shortDescription": "Consultá y administrá Money con MCP",
     "longDescription": "Guía a las escuelas en la configuración inicial de cuentas y categorías. Conecta Codex con los negocios autorizados de Money para consultar cuentas y sus saldos al cierre de una fecha en la zona horaria del negocio, categorías, sus árboles y presupuestos mensuales multimoneda, contactos por PADMA ID con docente, Learn ID, LTV y plan actual, movimientos y reportes, y realizar cambios financieros —incluido configurar presupuestos, dividir, revertir divisiones y eliminar movimientos o reglas recurrentes— con confirmación, idempotencia y verificación. También permite buscar planes con o sin deuda de pagos dentro de un rango mensual explícito de hasta 36 meses y ajustar lo previsto para un mes específico. Permite consultar cotizaciones mensuales, detectar faltantes y comparar o actualizar valores con el proveedor. Con las conexiones correspondientes, podés cruzar planes, deuda o movimientos con comunicaciones, accesos o asistencia en CRM y Learn.",
     "developerName": "HARAPPA srl",
