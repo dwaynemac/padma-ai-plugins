@@ -1,7 +1,7 @@
 {
   "name": "learn",
-  "version": "0.1.9",
-  "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports.",
+  "version": "0.1.10",
+  "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports. Optionally compare Learn data with separately authorized CRM and Money sources.",
   "author": {
     "name": "HARAPPA srl"
   },

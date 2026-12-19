@@ -1,0 +1,12 @@
+interface:
+  display_name: "CRM con Learn y Money"
+  short_description: "Cruzá datos de CRM con Learn y Money"
+  default_prompt: "Usá $crm-con-learn-y-money para revisar si quienes hicieron una prueba asistieron y pagaron."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "crm"
+      description: "Servidor MCP remoto de PADMA CRM"
+      transport: "streamable_http"
+      url: "https://crm.derose.app/mcp"

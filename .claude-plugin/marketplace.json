@@ -9,7 +9,7 @@
     {
       "name": "learn",
       "source": "./plugins/learn",
-      "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports."
+      "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports. Optional comparisons with separately authorized CRM and Money data."
     },
     {
       "name": "learn-derose",
@@ -24,17 +24,12 @@
     {
       "name": "money",
       "source": "./plugins/money",
-      "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months."
+      "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months. Optional comparisons with separately authorized CRM and Learn data."
     },
     {
       "name": "crm",
       "source": "./plugins/crm",
-      "description": "Consult authorized PADMA CRM contacts, Operations project members and sections, multi-project tasks, collaborators, recurrence, comments, task change history, activity, statistics, and funnel data, and safely create or update supported records."
-    },
-    {
-      "name": "padma",
-      "source": "./plugins/padma",
-      "description": "Cruzar datos de CRM, Learn y Money para analizar la situación integral de un contacto o de una escuela, con vínculos de identidad verificados, períodos explícitos y fuentes autorizadas."
+      "description": "Consult authorized PADMA CRM contacts, Operations project members and sections, multi-project tasks, collaborators, recurrence, comments, task change history, activity, statistics, and funnel data, and safely create or update supported records. Optional comparisons with separately authorized Learn and Money data."
     }
   ]
 }

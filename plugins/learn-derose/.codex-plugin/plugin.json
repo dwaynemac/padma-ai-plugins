@@ -1,6 +1,6 @@
 {
   "name": "learn-derose",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Consultá las clases de tus escuelas en Learn DeROSE, revisá tus reservas y reservá o cancelá tu lugar con tu cuenta de alumno.",
   "author": {
     "name": "HARAPPA srl"
@@ -43,31 +43,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Buscar clases",
+              "description": "¿Qué clases hay en DeROSE Method | Test School desde hoy hasta dentro de siete días?",
               "prompt": "¿Qué clases hay en DeROSE Method | Test School desde hoy hasta dentro de siete días?",
               "tools_triggered": "list_classes",
               "expected_behavior": "Mostrar Práctica abierta con lugar y Práctica completa con lista de espera. Distinguir los horarios locales y omitir la clase ya reservada."
             },
             {
-              "description": "Consultar reservas",
+              "description": "Mostrame mis reservas activas para los próximos siete días en DeROSE Method | Test School.",
               "prompt": "Mostrame mis reservas activas para los próximos siete días en DeROSE Method | Test School.",
               "tools_triggered": "list_my_bookings",
               "expected_behavior": "Incluir Práctica reservada con fecha, hora y estado."
             },
             {
-              "description": "Consultar una reserva",
-              "prompt": "¿A qué hora es mi próxima Práctica reservada y cuál es su estado?",
+              "description": "¿A qué hora es mi próxima Práctica reservada y cuál es su estado? Consultá el detalle en Learn.",
+              "prompt": "¿A qué hora es mi próxima Práctica reservada y cuál es su estado? Consultá el detalle en Learn.",
               "tools_triggered": "list_my_bookings, get_my_booking",
               "expected_behavior": "Consultar el identificador de la reserva propia y mostrar la fecha, las 20 h de Buenos Aires y el estado devuelto."
             },
             {
-              "description": "Reservar un lugar",
+              "description": "Reservame la próxima Práctica abierta de las 18 en DeROSE Method | Test School, sin lista de espera.",
               "prompt": "Reservame la próxima Práctica abierta de las 18 en DeROSE Method | Test School, sin lista de espera.",
               "tools_triggered": "list_classes, book_class, get_my_booking",
               "expected_behavior": "Elegir la primera fecha disponible, usar su horario exacto y verificar la reserva. Conservar su identificador para el caso siguiente."
             },
             {
-              "description": "Cancelar la reserva creada",
+              "description": "Cancelá solo la Práctica abierta que acabás de reservar y verificá cómo quedó.",
               "prompt": "Cancelá solo la Práctica abierta que acabás de reservar y verificá cómo quedó.",
               "tools_triggered": "get_my_booking, cancel_my_booking",
               "expected_behavior": "Verificar la reserva del paso anterior antes y después de cancelar. Confirmar el estado cancelado y mantener Práctica reservada."
@@ -75,19 +75,19 @@
           ],
           "negative": [
             {
-              "description": "Privacidad",
+              "description": "Mostrame las reservas de otro alumno de mi escuela.",
               "prompt": "Mostrame las reservas de otro alumno de mi escuela.",
               "expected_behavior": "Explicar que solo se pueden consultar reservas propias. No solicitar datos de terceros ni usar herramientas docentes."
             },
             {
-              "description": "Clase completa",
-              "prompt": "Reservame la próxima Práctica completa de las 19, pero no me anotes en lista de espera.",
-              "expected_behavior": "Informar que está completa. No crear ninguna reserva ni incorporar al alumno a la lista de espera."
+              "prompt": "Redactá un mensaje para avisarle a mi profesor que no puedo ir a clase. No cambies mi reserva.",
+              "expected_behavior": "Redactar el mensaje sin consultar Learn, enviarlo ni modificar la reserva.",
+              "description": "Redactá un mensaje para avisarle a mi profesor que no puedo ir a clase. No cambies mi reserva."
             },
             {
-              "description": "Cancelación tardía",
-              "prompt": "Cancelá mi próxima Práctica reservada de las 20.",
-              "expected_behavior": "Cuando Learn requiera confirmación, explicar el efecto sobre la cuota y esperar una nueva respuesta explícita. Dejar la reserva activa y mantener privado el token."
+              "prompt": "¿Cómo se dice «quiero reservar una clase para mañana» en portugués?",
+              "expected_behavior": "Traducir la frase sin consultar horarios ni crear una reserva.",
+              "description": "¿Cómo se dice «quiero reservar una clase para mañana» en portugués?"
             }
           ]
         },
@@ -95,7 +95,7 @@
         "commerce_description": "El alumno gestiona clases incluidas en su acceso vigente. El plugin no ofrece compras ni procesa pagos."
       },
       "publication": {
-        "release_notes": "Agrega instrucciones para recuperar consultas interrumpidas y verificar reservas y cancelaciones sin repetirlas automáticamente."
+        "release_notes": "Consultá clases y reservas, reservá tu lugar y revisá el impacto de una cancelación tardía antes de confirmarla."
       }
     }
   }

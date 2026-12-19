@@ -8,7 +8,7 @@ El ícono proviene de `public/derose_pwa/icon.png` en escuelaonline.
 ## Preparar la revisión
 
 1. Generá el ZIP según [Paquetes portables](../CONTRIBUTING.md#paquetes-portables).
-   Usá `output/portable/learn-derose-0.1.1-openai.zip`. Verificá que solo incluya
+   Usá `output/portable/learn-derose-0.1.2-openai.zip`. Verificá que solo incluya
    los manifiestos, la skill del alumno, su YAML y el ícono.
 2. Confirmá la identidad del editor, países, soporte y política de privacidad
    antes de subir el borrador al [portal](https://platform.openai.com/plugins).
@@ -32,6 +32,8 @@ El ícono proviene de `public/derose_pwa/icon.png` en escuelaonline.
    `docs/student_mcp.md` de escuelaonline.
 6. Ejecutá los casos positivos en orden dentro del mismo chat. Cancelá solo
    la reserva nueva y verificá que se libere el lugar. Para los negativos,
+   verificá que el asistente no invoque Learn. Como pruebas adicionales,
+   comprobá que respete el rechazo de la lista de espera,
    dejá sin confirmar la cancelación tardía y comprobá que la reserva siga
    activa. Verificá también que reconectar con otro alumno no muestre reservas
    ajenas. Registrá fecha, versión y resultado de cada prueba.

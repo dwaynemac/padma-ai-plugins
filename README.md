@@ -12,10 +12,8 @@ trabajar con sus datos desde Codex y Claude Code.
 | [`learn-derose`](#learn-derose) | Permite a cada alumno consultar clases y gestionar sus propias reservas. |
 | [`learn`](#learn) | Gestiona la actividad educativa de la escuela. Permite administrar alumnos, accesos, suscripciones, publicaciones, cursos, reservas y asistencia. |
 | [`ebooks`](#ebooks) | Busca pasajes en DeROSE eBooks, verifica citas con enlaces al lector y consulta la nomenclatura de ásanas de Swásthya Yôga. |
-| [`padma`](#padma) | Relaciona registros verificados entre productos. Usa las conexiones de los otros plugins para reunir, por ejemplo, el historial comercial, los pagos y la asistencia de un alumno. |
 
-Instalá el plugin del producto que necesites. Si la consulta cruza productos,
-agregá `padma` a los plugins de esos productos.
+Instalá solo el producto que necesites. Para [cruzar datos](#cruces-entre-productos), conectá los productos que vayas a consultar.
 
 Para la gestión semanal de una escuela o estudio, los plugins de producto
 incluyen skills específicas que podés invocar con estos pedidos.
@@ -23,7 +21,7 @@ incluyen skills específicas que podés invocar con estos pedidos.
 | Plugin | Skill | Ejemplo |
 | --- | --- | --- |
 | `crm` | [Seguimiento de pruebas](plugins/crm/skills/seguimiento-de-pruebas/SKILL.md) | «¿A quién conviene contactar hoy después de una clase de prueba?» |
-| `crm` | [Configurar el asistente de WhatsApp](plugins/crm/skills/configurar-asistente-whatsapp/SKILL.md) | «Entrevistame para configurar el asistente de mi escuela y probemos el borrador en el simulador.» |
+| `crm` | [Configurar el asistente de WhatsApp](plugins/crm/skills/configurar-asistente-whatsapp/SKILL.md) | «Entrevistame y ajustá el asistente con ejemplos anonimizados de nuestros chats. Compará las dos versiones en el simulador y probá la nueva con otros casos.» |
 | `crm` | [Pendientes del equipo](plugins/crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
 | `money` | [Configuración inicial de Money](plugins/money/skills/configuracion-inicial-money/SKILL.md) | «Estamos empezando. Preguntame cómo funciona la escuela y proponé cuentas y categorías». |
 | `money` | [Revisión de mensualidades](plugins/money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |
@@ -86,16 +84,6 @@ claude plugin install crm@padma-ai-plugins
 claude plugin install money@padma-ai-plugins
 claude plugin install learn@padma-ai-plugins
 claude plugin install ebooks@padma-ai-plugins
-claude plugin install padma@padma-ai-plugins
-```
-
-El plugin `padma` coordina CRM, Money y Learn: no declara servidores MCP. Para
-usar un solo producto, instalá únicamente su plugin:
-
-```bash
-claude plugin install money@padma-ai-plugins
-# o
-claude plugin install crm@padma-ai-plugins
 ```
 
 Iniciá o reiniciá Claude Code para cargar las skills y herramientas del plugin.
@@ -244,28 +232,18 @@ Otros clientes pueden requerir un registro previo de su URL de retorno.
 La primera entrega de texto, incluso en un extracto de búsqueda, puede
 registrar el uso de la obra.
 
-### PADMA
+### Cruces entre productos
 
-Coordina los plugins CRM, Money y Learn para trabajar con la situación
-comercial, financiera y educativa de una escuela sin perder los límites entre
-productos. No declara servidores MCP propios: las herramientas son provistas
-por los plugins `crm`, `money` y `learn`, instalados por separado.
+Cada plugin incluye su propia guía. En ChatGPT web, cuando estén disponibles
+las conexiones, podés pedir el cruce en lenguaje natural. Cada producto
+conserva su autorización. Si falta una fuente, el resultado indica qué
+se pudo verificar y qué quedó pendiente.
 
-Permite:
-
-- ubicar cada pregunta en su fuente de verdad dentro de PADMA;
-- buscar o registrar contactos y comunicaciones, y analizar métricas comerciales mediante CRM;
-- consultar y administrar las operaciones financieras disponibles en Money;
-- relacionar un contacto confirmado en CRM con su registro, docente, Learn ID, LTV, plan actual y movimientos de Money mediante el `padma_id` compartido;
-- preparar panoramas combinados con períodos, organizaciones y fuentes claras;
-- relacionar alumnos de Learn con contactos CRM y Money mediante vínculos verificados;
-- consultar accesos, suscripciones, cursos y asistencia mediante la skill docente de Learn;
-- reconocer capacidades no disponibles o plugins que faltan.
-
-El plugin incluye la skill `padma-assistant`, una versión orientada al usuario
-final del mapa de ecosistema que usan los developers. Evita detalles de
-repositorios, modelos y rutas internas; enseña al agente a elegir el MCP
-correcto y a no mezclar tenants, identificadores, monedas ni fechas.
+| Empezá en | Primera consulta posible | Otra consulta posible |
+| --- | --- | --- |
+| [CRM](plugins/crm/skills/crm-con-learn-y-money/SKILL.md) | ¿Qué contactos de prueba asistieron según Learn? | ¿Cuáles registran pagos en Money? |
+| [Learn docente](plugins/learn/skills/learn-con-crm-y-money/SKILL.md) | ¿Quién contactó en CRM a los alumnos ausentes? | ¿Qué meses adeudan en Money? |
+| [Money](plugins/money/skills/money-con-crm-y-learn/SKILL.md) | ¿Qué compromisos de pago figuran en CRM? | ¿Quiénes siguen asistiendo según Learn? |
 
 #### Análisis integral de contactos y escuelas
 
@@ -273,23 +251,13 @@ correcto y a no mezclar tenants, identificadores, monedas ni fechas.
   CRM junto con las tareas pendientes asociadas. Revisá sus accesos habilitados,
   el estado de sus suscripciones y los cambios programados en Learn, y sus
   planes, movimientos recientes y meses vencidos impagos en Money.
-  [Análisis de un contacto](plugins/padma/skills/padma-assistant/references/cross-product-workflows.md#analisis-de-un-contacto)
 - **La escuela.** Cruzá métricas de captación, asistencia y finanzas para
   entender qué cambió en el período que te interesa. Si necesitás actuar sobre
   casos concretos, pedí una lista ordenada según tu objetivo.
-  [Panorama de la escuela](plugins/padma/skills/padma-assistant/references/cross-product-workflows.md#panorama-de-la-escuela)
-
-`padma` indica las fuentes, los períodos y los datos que quedaron sin verificar.
-
-#### Elegir el modo de instalación
-
-- Instalá `crm`, `money` y/o `learn` según los productos que necesites consultar.
-- Agregá `padma` para coordinar los productos instalados.
-- Para un único producto, instalá sólo su plugin.
 
 #### Configurar el acceso
 
-1. Instalá `padma` y los plugins de producto necesarios, e iniciá una tarea nueva.
+1. Instalá los plugins necesarios e iniciá una tarea nueva.
 2. Conectá cada MCP cuando el cliente lo solicite. Cada servidor tiene su
    propio recurso y grant OAuth; seguí la configuración de su plugin.
 3. Autorizá las organizaciones necesarias en cada producto.
@@ -321,25 +289,23 @@ la fuente de planes y movimientos financieros.
 
 #### Relacionar un alumno de Learn con CRM y Money
 
-1. Seleccioná por separado la escuela Learn, la cuenta CRM y el negocio Money
-   entre las organizaciones autorizadas por cada MCP.
-2. Si partís de Learn, confirmá el alumno con `list_users` y `get_user` usando
-   su `user_id`. El `id` del acceso escolar es `accounts_user_id`; no lo uses
-   como ID de alumno. Una invitación pendiente puede no tener `user_id`.
-3. Buscá candidatos en CRM con `response_fields: ["learn_user_id"]` y verificá
-   que ese campo coincida con el `user_id` de Learn. Si partís de CRM, usá ese
-   campo en Learn `get_user` para verificar su acceso en la escuela seleccionada.
-4. Usá el `padma_id` del contacto CRM confirmado para consultar su contacto o
-   movimientos en Money, como en el recorrido anterior.
-5. Si partís de Money, verificá primero su `padma_id` en CRM y continuá hacia
-   Learn. Contrastá cualquier `learn_id` de Money con el vínculo CRM y la
-   consulta Learn; no deduzcas el vínculo por nombre o email solamente.
+Verificá por separado cada `account_name` de Learn y CRM y el `business_id`
+de Money. Los identificadores de personas no seleccionan escuelas.
 
-Si falta un vínculo o hay resultados contradictorios, el agente informa qué
-parte no pudo confirmar. La consulta no crea ni fusiona contactos, invita
-alumnos ni modifica vínculos. Learn es la fuente del acceso y actividad
-educativa actual; el resumen guardado en CRM y los planes Money no prueban ese
-acceso. Consultá el [workflow completo](plugins/padma/skills/padma-assistant/references/cross-product-workflows.md#relacionar-un-alumno-de-learn-con-crm-y-money).
+- Desde Learn, usá `list_users` y pasá `items[].user_id` a `get_user`.
+  El `id` del acceso escolar identifica la relación con la escuela. Una
+  invitación sin usuario queda sin vincular.
+- Con `user.padma_id` podés consultar directamente `get_contact` en CRM
+  o `search_contacts` en Money por `padma_id`.
+- Desde CRM pedí `response_fields: ["learn_user_id"]`. Desde Money consultá
+  `learn_id` en el contacto. Si el valor es un ID decimal válido, pasalo
+  como entero a `get_user(user_id: ...)` y contrastá `user.id` y las demás
+  claves disponibles. CRM puede ayudar a resolver un vínculo faltante entre
+  Learn y Money, pero no hace falta para un cruce directo verificado.
+
+Si los datos faltan o se contradicen, mantené separados los registros.
+Las coincidencias por nombre o correo solo sirven para buscar candidatos.
+El acceso actual se verifica en Learn y los cobros registrados en Money.
 
 ### Money
 
@@ -471,7 +437,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 
 ## Ejemplos
 
-### PADMA
+### Ejemplos de cruces entre productos
 
 - “Mostrame la situación integral de este contacto. ¿Qué sabemos de su relación con la escuela, su acceso, su asistencia y sus pagos?”
 - “Dame un panorama comercial, financiero y de asistencia de mi escuela este trimestre.”
@@ -544,13 +510,10 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 .agents/plugins/marketplace.json   catálogo de Codex
 .claude-plugin/marketplace.json    catálogo de Claude Code
 plugins/                           plugins instalables
-portable/                          manifiestos portables de CRM, PADMA Learn, Learn DeROSE y Money
-  padma/
-    .codex-plugin/plugin.json      manifiesto de Codex
-    .claude-plugin/plugin.json     manifiesto de Claude Code
   money/                           integración MCP con PADMA Money
   crm/                             integración MCP con PADMA CRM
   learn/                           integración MCP docente con Learn
+portable/                          manifiestos portables de CRM, PADMA Learn, Learn DeROSE y Money
 ```
 
 Los catálogos no son intercambiables: cada cliente usa un esquema de

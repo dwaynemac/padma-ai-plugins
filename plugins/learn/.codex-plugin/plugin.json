@@ -1,7 +1,7 @@
 {
   "name": "learn",
-  "version": "0.1.9",
-  "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports.",
+  "version": "0.1.10",
+  "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports. Optionally compare Learn data with separately authorized CRM and Money sources.",
   "author": {
     "name": "HARAPPA srl"
   },
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "PADMA Learn",
     "shortDescription": "Administrá tu escuela en Learn",
-    "longDescription": "Administrá publicaciones, alumnos y accesos, suscripciones, cursos, módulos y miembros, reservas, precios de reservas de invitados y check-ins de tus escuelas autorizadas. Consultá los reportes administrativos de asistencia con los mismos permisos que tu usuario docente.",
+    "longDescription": "Administrá publicaciones, alumnos y accesos, suscripciones, cursos, módulos y miembros, reservas, precios de reservas de invitados y check-ins de tus escuelas autorizadas. Consultá los reportes administrativos de asistencia con los mismos permisos que tu usuario docente. Con las conexiones correspondientes, podés cruzar alumnos, accesos o asistencia con seguimiento comercial o pagos en CRM y Money.",
     "developerName": "HARAPPA srl",
     "category": "Productivity",
     "capabilities": [

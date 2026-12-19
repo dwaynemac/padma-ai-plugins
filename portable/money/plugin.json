@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "money",
-  "version": "0.1.21+codex.20261217191546",
-  "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including monthly plan expectations and provider-based exchange rate refreshes.",
+  "version": "0.1.22+codex.20261219120932",
+  "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including monthly plan expectations and provider-based exchange rate refreshes. Optionally compare Money data with separately authorized CRM and Learn sources.",
   "author": {
     "name": "HARAPPA srl"
   },

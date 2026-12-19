@@ -61,11 +61,11 @@ delgados: describen conexiones, contexto y workflows seguros.
 - `money` es dueño de la conexión `money` y de los workflows financieros.
 - `learn` es dueño de la conexión `learn` y de la administración docente de
   publicaciones, alumnos, accesos, suscripciones, cursos y asistencia.
-- `padma` coordina CRM, Money y Learn. No declara un servidor MCP propio ni
-  duplica los servidores de los plugins de producto.
-- No publiques el mismo servidor MCP desde más de un plugin. Las dependencias
-  declaradas por una skill coordinadora no transfieren la propiedad del
-  servidor.
+- CRM, Learn y Money incluyen cada uno su propia skill para consultar los
+  otros dos cuando estén autorizados. Mantené las guías de identidad y
+  permisos alineadas en los tres paquetes autónomos.
+- Cada plugin declara únicamente su servidor. No agregues dependencias
+  obligatorias de los otros productos para consultas individuales.
 - No simules acceso a Accounts u otros productos que no estén expuestos
   por las herramientas disponibles.
 
@@ -170,7 +170,7 @@ Además, revisá manualmente que:
 - los manifiestos Codex y Claude de cada plugin tengan el mismo nombre y
   versión;
 - los nombres y URLs MCP coincidan entre `.mcp.json` y `agents/openai.yaml`;
-- `padma` siga sin declarar `mcpServers`;
+- cada skill de cruce declare únicamente el MCP de su producto;
 - todos los enlaces Markdown modificados resuelvan;
 - no haya placeholders, credenciales ni datos personales;
 - README, manifiestos, skills y referencias describan el mismo contrato.

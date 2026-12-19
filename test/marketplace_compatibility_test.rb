@@ -74,6 +74,24 @@ class MarketplaceCompatibilityTest < Minitest::Test
     end
   end
 
+  def test_cross_product_skills_ship_with_only_their_own_server
+    refute_path_exists File.join(ROOT, "plugins/padma")
+    names = read_json(".agents/plugins/marketplace.json").fetch("plugins").map { |entry| entry.fetch("name") }
+    refute_includes names, "padma"
+    products = %w[crm learn money]
+    products.each do |name|
+      assert_includes names, name
+      servers = read_json("plugins/#{name}/.mcp.json").fetch("mcpServers")
+      assert_equal [name], servers.keys
+      skill = "#{name}-con-#{(products - [name]).join("-y-")}"
+      dir = File.join(ROOT, "plugins", name, "skills", skill)
+      assert_path_exists File.join(dir, "SKILL.md")
+      metadata = YAML.safe_load_file(File.join(dir, "agents/openai.yaml"))
+      tools = metadata.fetch("dependencies").fetch("tools")
+      assert_equal [[name, servers.fetch(name).fetch("url")]], tools.map { |tool| tool.values_at("value", "url") }
+    end
+  end
+
   def test_native_packages_do_not_shadow_the_client_manifests
     PORTABLE_PLUGINS.each do |name|
       %w[plugin.json mcp.json].each do |file|
@@ -158,6 +176,8 @@ class MarketplaceCompatibilityTest < Minitest::Test
     cases = metadata.dig("review", "test_cases")
     assert_equal 5, cases.fetch("positive").length
     assert_equal 3, cases.fetch("negative").length
+    # The review portal displays description as the scenario, without prompt.
+    cases.values.flatten.each { |scenario| assert_equal scenario.fetch("prompt"), scenario.fetch("description") }
     tools = cases.fetch("positive").flat_map { |item| item.fetch("tools_triggered").split(", ") }
     assert_equal %w[book_class cancel_my_booking get_my_booking list_classes list_my_bookings], tools.uniq.sort
   end
