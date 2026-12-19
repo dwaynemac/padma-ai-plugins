@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crm",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Consult authorized PADMA CRM contacts, saved-list rules, tag and marketing method assignments, Operations project members and sections, multi-project task assignments, collaborators, recurrence, comments, and task change history, rankings, Learn links, properties, activity, statistics, WhatsApp Business conversations, guided assistant setup with interviews and simulations, and email campaigns, and safely create or update supported records through its remote MCP server. Prefer and attempt MCP first; CRM browser access requires an explicit user request and preserves authorization and data restrictions.",
   "author": {
     "name": "HARAPPA srl"
@@ -100,7 +100,7 @@
         "translations": {
           "es": {
             "subtitle": "Contactos, tareas y campañas",
-            "description": "Consultá y gestioná contactos, actividad comercial, proyectos y tareas de las cuentas de PADMA CRM que autorices. Buscá contactos y listas guardadas, organizá etiquetas, métodos de marketing y propiedades, registrá comunicaciones y coordiná tareas, secciones y conversaciones. Analizá estadísticas y seguimiento comercial. Prepará campañas de email y confirmá su envío inmediato o programado. Consultá conversaciones de WhatsApp Business y respondé con texto o reacciones en líneas habilitadas según tus permisos. Si administrás la escuela, podés preparar las instrucciones del asistente de WhatsApp con una entrevista guiada, ajustar las respuestas en el simulador y elegir el modo de cada línea."
+            "description": "Consultá y gestioná contactos, actividad comercial, proyectos y tareas de las cuentas de PADMA CRM que autorices. Buscá contactos y listas guardadas, organizá etiquetas, métodos de marketing y propiedades, registrá comunicaciones y coordiná tareas, secciones y conversaciones. Analizá estadísticas y seguimiento comercial. Prepará campañas de email y confirmá su envío inmediato o programado. Consultá conversaciones de WhatsApp Business y respondé con texto o reacciones en líneas habilitadas según tus permisos. Si administrás la escuela, podés preparar las instrucciones del asistente de WhatsApp con una entrevista guiada, comparar en el simulador distintas versiones con ejemplos anonimizados de tu equipo y elegir el modo de cada línea."
           }
         }
       }

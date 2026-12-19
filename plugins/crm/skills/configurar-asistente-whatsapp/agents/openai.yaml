@@ -1,7 +1,7 @@
 interface:
   display_name: "Configurar el asistente de WhatsApp"
-  short_description: "Prepará y probá instrucciones para tu escuela"
-  default_prompt: "Usá $configurar-asistente-whatsapp para entrevistarme sobre la atención de mi escuela y probar la propuesta en el simulador."
+  short_description: "Ajustá el asistente con ejemplos de tu escuela"
+  default_prompt: "Usá $configurar-asistente-whatsapp para entrevistarme sobre la atención de mi escuela y comparar las respuestas del simulador con ejemplos del equipo."
 
 dependencies:
   tools:
