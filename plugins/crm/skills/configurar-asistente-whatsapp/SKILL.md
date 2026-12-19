@@ -1,6 +1,6 @@
 ---
 name: configurar-asistente-whatsapp
-description: Entrevistá al equipo de una escuela para configurar o mejorar su asistente de WhatsApp en PADMA CRM. Convertí sus objetivos, preferencias, datos vigentes y ejemplos de atención en un borrador. Usá el simulador para probar y ajustar las respuestas antes de aplicar cambios aprobados.
+description: Entrevistá al equipo de una escuela para configurar o mejorar su asistente de WhatsApp en PADMA CRM. Convertí sus objetivos, preferencias, datos vigentes y ejemplos de atención en un borrador. Compará versiones en el simulador con casos anonimizados para ajustar la voz y el criterio de atención antes de aplicar cambios aprobados.
 ---
 
 # Configurar el asistente de WhatsApp
@@ -11,8 +11,9 @@ Aprovechá lo que el usuario ya explicó y preguntá en tandas cortas por las de
 
 - **Objetivo y público.** ¿A quién debería atender? ¿Qué tendría que resolver en una primera consulta? ¿Qué flujo conviene mejorar primero?
 - **Voz y forma de conversar.** ¿Cómo saludaría alguien del equipo? ¿Qué expresiones, nivel de formalidad, emojis y cierres le resultan propios? Pedí que dicte o elija una respuesta para una situación frecuente si le cuesta describir el tono. Si el estilo histórico difiere de lo que quiere hoy, confirmá cuál prefiere.
+- **Cómo conducir la conversación.** ¿Cómo deciden cuándo preguntar, avanzar o cerrar? Separá los datos que les gustaría conocer de los imprescindibles para el próximo paso. Priorizá la consulta concreta y respetá los tiempos de quien prefiere retomar más adelante.
 - **Información vigente.** ¿Qué horarios, precios, condiciones y próximos pasos puede comunicar? ¿Qué datos debe confirmar el equipo antes de responder?
-- **Derivación.** ¿Cuándo debería intervenir una persona? ¿Qué espera que diga el asistente al derivar? Para las situaciones ambiguas, preguntá qué respuesta o acción sería aceptable.
+- **Derivación.** ¿Cuándo debería intervenir una persona? ¿Qué puede responder antes de derivar y cuándo tiene que dejarle la conversación al equipo en silencio? Una oferta que hizo una persona en el pasado puede seguir reservada al equipo aunque esté vigente. Para las situaciones ambiguas, preguntá qué respuesta o acción sería aceptable.
 
 Podés entrevistar y preparar el borrador aunque la escuela carezca de histórico en PADMA o de acceso al MCP. Usá también respuestas que dicte el equipo, muestras anonimizadas de otros canales, guiones de atención, preguntas frecuentes o una guía de marca que el usuario comparta. Distinguí las preferencias confirmadas, los patrones observados y lo que queda por validar.
 
@@ -33,7 +34,11 @@ Podés entrevistar y preparar el borrador aunque la escuela carezca de históric
 ## Probá y ajustá en el simulador
 
 1. Ofrecé probar el borrador cuando esté listo. Si el usuario elige probar, verificá los permisos administrativos y de escritura y usá [`waba_simulate_assistant`](../padma-crm/references/mcp-operations.md#whatsapp-assistant) con mensajes ficticios y los textos completos de los campos propuestos en `overrides`. El simulador procesa la prueba y registra el uso sin guardar ajustes ni enviar mensajes.
-2. Acordá qué esperar en cada caso. Probá, como mínimo, una consulta frecuente y otra que requiera esperar, aclarar un dato o derivar. Si ya hay una configuración guardada, usá los mismos casos para compararla con el borrador. Mostrá la respuesta y la acción elegida, y pedí al usuario que señale qué le suena propio y qué cambiaría.
-3. Traducí esa devolución en cambios concretos en el campo correspondiente. Volvé a correr el caso que motivó el ajuste y un caso representativo que ya funcionaba. Para probar otro turno de la misma conversación, reutilizá el `history` devuelto con los mismos `overrides`. Si cambiás los textos, iniciá una simulación nueva y repetí los turnos que hagan falta. Cerrá con el texto ajustado y los casos pendientes. Si el simulador no está disponible, dejá los guiones de prueba y las respuestas esperadas.
+2. Definí qué sería una buena respuesta y qué acción corresponde según las pautas actuales. Para un ajuste puntual, incluí el caso que lo motivó y otro que ya funcionaba. Para calibrar la atención en general, armá dos grupos de chats distintos, por ejemplo diez por grupo si hay suficientes. Reservá el segundo sin usarlo para redactar el borrador. Incluí consultas frecuentes, cambios de intención, cierres y derivaciones.
+3. Recreá cada caso con mensajes ficticios que conserven el sentido y el orden de los turnos. Dejá fuera la respuesta histórica y los datos que el equipo conoció después. Repetí los mismos mensajes desde cero con la configuración actual y cada borrador. Dentro de cada prueba, continuá con el `history` devuelto y los mismos `overrides`. Si la conversación termina o la siguiente frase pierde sentido, marcá dónde se separaron los recorridos.
+4. Mostrá lado a lado la consulta, la respuesta del equipo si está disponible y la de cada versión, con su acción. Identificá paráfrasis y autoría incierta. Evaluá por separado voz, próximo paso, datos vigentes y autonomía. Una diferencia con el histórico puede ser correcta. Por ejemplo, si consultan por horarios e inscripción, podría corresponder compartir la grilla y derivar la inscripción (`reply_and_handoff`). Si el simulador devuelve `handoff`, registrá una derivación silenciosa. Si la versión disponible no admite combinar ambas acciones, informá el límite. Mantené el resumen interno separado del mensaje al interesado.
+5. Pedí opinión sobre las diferencias que requieran una decisión. Ajustá el campo correspondiente y repetí los mismos casos para identificar mejoras y retrocesos. Probá después con el grupo reservado y reportá sus resultados por separado. Si usás esos resultados para ajustar otra vez, elegí casos nuevos para validar. Respetá el alcance pedido y distinguí chats, turnos y casos pendientes. Si solo pidieron comparar, entregá el informe sin modificar los ajustes.
+
+Si el simulador no está disponible, dejá los guiones de prueba y las respuestas esperadas.
 
 Si el usuario pide guardar cambios, seguí el [flujo de configuración de PADMA CRM](../padma-crm/SKILL.md#configurar-y-probar-el-asistente-de-whatsapp) para mostrar los textos y las líneas afectadas, obtener confirmación, guardar con la versión vigente y verificar el resultado. La activación automática requiere confirmación por línea.
