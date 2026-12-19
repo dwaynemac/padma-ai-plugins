@@ -1,7 +1,7 @@
 interface:
   display_name: "PADMA LEARN"
-  short_description: "Administrar accesos, suscripciones y cursos en Learn"
-  default_prompt: "Usá $padma-learn para administrar mi escuela autorizada en Learn, programar cambios de acceso, revisar cambios de precio programados en suscripciones, organizar cursos, configurar precios de reservas de invitados o consultar reportes de asistencia."
+  short_description: "Administrar accesos y cursos, y consultar suscripciones en Learn"
+  default_prompt: "Usá $padma-learn para administrar mi escuela autorizada en Learn, programar cambios de acceso, revisar cambios de precio programados en suscripciones, organizar cursos o consultar reportes de asistencia."
 
 dependencies:
   tools:
@@ -9,4 +9,4 @@ dependencies:
       value: "learn"
       description: "Servidor MCP de administración docente de Learn"
       transport: "streamable_http"
-      url: "https://learn.derose.app/mcp"
+      url: "https://learn.derose.app/mcp/teaching"

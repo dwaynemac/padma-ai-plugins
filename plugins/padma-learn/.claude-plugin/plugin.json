@@ -1,7 +1,7 @@
 {
   "name": "padma-learn",
-  "version": "0.1.13",
-  "description": "PADMA LEARN para instructores permite administrar escuelas autorizadas mediante el MCP docente: publicaciones, alumnos, accesos, suscripciones, cursos, módulos, miembros, reservas, precios para invitados, check-ins y reportes de asistencia. Podés cruzar datos con CRM y Money si autorizás cada conexión.",
+  "version": "0.1.15",
+  "description": "PADMA LEARN permite a instructores y administradores gestionar publicaciones, alumnos, accesos, cursos, módulos, miembros, reservas y check-ins de sus escuelas autorizadas y consultar suscripciones, pagos y reportes de asistencia. Podés cruzar datos con CRM y Money si autorizás cada conexión.",
   "author": {
     "name": "HARAPPA srl"
   },

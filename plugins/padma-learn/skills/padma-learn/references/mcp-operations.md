@@ -4,11 +4,11 @@
 
 | Servidor | Resource predeterminado | Scopes | Primera verificación |
 | --- | --- | --- | --- |
-| `learn` | `https://learn.derose.app/mcp` | `openid profile account learn` | `list_accounts`, luego `get_account_context` |
+| `learn` | `https://learn.derose.app/mcp/teaching` | `openid profile account learn` | `list_accounts`, luego `get_account_context` |
 
-El endpoint alternativo es `https://learn.padm.am/mcp`. El resource OAuth y el
+El endpoint alternativo es `https://learn.padm.am/mcp/teaching`. El resource OAuth y el
 audience del token deben coincidir exactamente con el endpoint configurado.
-Cada host publica `/.well-known/oauth-protected-resource/mcp`, que indica el
+Cada host publica `/.well-known/oauth-protected-resource/mcp/teaching`, que indica el
 authorization server de Accounts correspondiente.
 
 El cliente usa Authorization Code y PKCE, con descubrimiento de CIMD/DCR. No se
@@ -53,9 +53,8 @@ ni crea cuentas administrativas durante la conexión.
 | Accesos | `update_user_access`, `list_access_templates`, `apply_access_template`, grants y shares con sus tools de creación/edición/eliminación |
 | Cursos | `list_courses`, `get_course`, `create_course`, `update_course`, `delete_course`; `list_course_content`, `set_course_content`, `remove_course_content`; `list_course_members`, `set_course_member`, `remove_course_member` |
 | Módulos de cursos | `list_course_modules`, `get_course_module`, `create_course_module`, `update_course_module`, `delete_course_module`; asignación mediante `set_course_content` |
-| Suscripciones | `list_subscriptions`, `get_subscription` y las operaciones específicas de [suscripciones](subscriptions.md) |
+| Suscripciones | Consultas de suscripciones, pagos y cambios programados. Para tareas en la interfaz, seguí [suscripciones](subscriptions.md) |
 | Reservas | `list_bookings`, `get_booking`, `create_booking`, `update_booking`; `confirm_booking`, `cancel_booking`, `late_cancel_booking`, `promote_booking`, `mark_booking_attended`, `mark_booking_no_show`; tools de reservas recurrentes |
-| Precios para invitados | `get_guest_booking_config`, `update_guest_booking_config`, `list_guest_booking_payment_templates`; precios por clase mediante `create_post` / `update_post` |
 | Check-ins | `list_check_ins`, `get_check_in`, `create_check_in`, `update_check_in`, `delete_check_in` |
 | Reportes | Consultar las cuatro vistas descritas en [reportes](reports.md) |
 
@@ -165,54 +164,6 @@ Al editar un vínculo existente, incluso sólo para cambiar su módulo, enviá e
 Eliminar un módulo también invalida las revisiones de sus vínculos al quitarles
 la asignación: releé el contenido antes de volver a editarlo. Verificá cada
 cambio mediante la lectura del módulo o del contenido correspondiente.
-
-## Precios de reservas de invitados
-
-Comprobá que el servidor conectado anuncie estas tools y campos en su schema.
-Actualizar el plugin no despliega Learn; si faltan, informá la capacidad pendiente.
-
-- `get_guest_booking_config` devuelve `guest_booking_config`: default escolar,
-  `updated_at`, `payment_template_id`, resumen `payment_template` y
-  `payment_template_eligible`. Leer una escuela sin configuración no crea
-  registros: su ID, revisión y template son nulos.
-- `list_guest_booking_payment_templates` lista los templates existentes,
-  elegibles y autorizados de esa escuela, con paginación. Devuelve importe en
-  `amount_cents`, moneda en `amount_currency` y resumen del gateway; no crea
-  templates ni cambia sus precios. Elegí el ID de esta lista.
-- `update_guest_booking_config` cambia sólo el default escolar mediante
-  `payment_template_id`; `null` lo elimina. Usá el `updated_at` de la
-  configuración como `expected_updated_at`, no el de la escuela o del template.
-  Enviá una revisión explícitamente nula sólo si la lectura anterior no encontró
-  configuración. Aplican `request_id`, replay y conflictos del contrato común.
-
-Para clases `Live` e `InPersonLive` propias, `create_post` y `update_post` aceptan:
-
-| Campo | Comportamiento |
-| --- | --- |
-| `guest_booking_payment_mode: "inherit"` | Usa el default escolar; sin default no cobra |
-| `guest_booking_payment_mode: "free"` | Sin costo aunque haya un default escolar |
-| `guest_booking_payment_mode: "custom"` | Usa `guest_booking_payment_template_id`, que debe ser elegible y de esa escuela |
-
-Al cambiar a `inherit` o `free`, podés enviar
-`guest_booking_payment_template_id: null` para quitar la selección guardada.
-No asignes templates de otra escuela en ningún modo. Al actualizar una clase,
-usá la revisión del post como `expected_updated_at`.
-
-`get_post`, `list_posts` y los resultados de escritura incluyen
-`guest_booking_pricing` para clases propias: `mode`, `payment_template_id`,
-`status`, `confirmation` y `effective_payment_template`. Este último contiene
-el precio efectivo (`amount_cents` y `amount_currency`), el template y su gateway.
-Con `status: "valid"`, `confirmation` es `"payment"` o `"manual"`.
-Con `status: "invalid"`, la confirmación es `"unavailable"` y el template
-efectivo es nulo: no lo interpretes como una clase gratis.
-
-Un default con `payment_template_eligible: false` requiere corrección; ese campo
-es nulo cuando no hay default. Las lecturas no exponen datos de templates o
-gateways ajenos aunque una referencia histórica haya quedado inválida.
-Estas escrituras configuran futuras reservas de invitados: sin cobro conservan
-confirmación manual, no cobran al visitante ni modifican pagos ya creados o
-reservas ordinarias de alumnos. Releé la configuración o clase para verificar
-el cambio y su precio efectivo.
 
 ## Recuperación de errores
 

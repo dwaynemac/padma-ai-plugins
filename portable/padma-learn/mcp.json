@@ -3,7 +3,7 @@
   "mcpServers": {
     "learn": {
       "type": "streamable-http",
-      "url": "https://learn.derose.app/mcp",
+      "url": "https://learn.derose.app/mcp/teaching",
       "extensions": {
         "com.openai": {
           "auth": {

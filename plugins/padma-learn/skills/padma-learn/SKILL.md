@@ -1,6 +1,6 @@
 ---
 name: padma-learn
-description: "Usá PADMA LEARN cuando un instructor o administrador gestione una escuela mediante el MCP docente: publicaciones, alumnos, gestión de accesos y cambios programados de plantilla, suscripciones, cursos con módulos y miembros, reservas y sus precios para invitados, check-ins y reportes de asistencia. Para reservas personales de alumnos usá Learn DeROSE."
+description: "Usá PADMA LEARN cuando un instructor o administrador gestione publicaciones, alumnos, accesos, cursos, módulos, reservas, check-ins y reportes de una escuela, consulte suscripciones o pagos, o necesite ubicar una operación en la interfaz de Learn. Para reservas personales de alumnos usá Learn DeROSE."
 ---
 
 # Administrar Learn
@@ -52,14 +52,10 @@ una consulta contextual.
   o cambios pendientes de suscripciones, consultá
   `list_subscription_updates(pending: true)`. Para interpretar los resultados
   o consultar el historial, seguí [cambios programados](references/subscriptions.md#cambios-programados).
-  Antes de modificar cobros, cancelaciones, cambios programados o reembolsos,
-  leé [suscripciones](references/subscriptions.md). El servidor conserva las
-  reglas de Stripe/MercadoPago y de las suscripciones manuales.
-- **Precios para invitados:** consultá el default de la escuela y el precio
-  efectivo de la clase antes de cambiarlos. Usá templates elegibles de esa
-  escuela; sin cobro, la reserva conserva confirmación manual. Seguí
-  [precios de reservas de invitados](references/mcp-operations.md#precios-de-reservas-de-invitados)
-  para elegir entre heredar, sin costo o template específico.
+  Antes de gestionar una suscripción o un pago en la interfaz, leé
+  [suscripciones y administración en Learn](references/subscriptions.md).
+- **Precios para invitados:** para configurarlos, seguí
+  [la guía de administración en Learn](references/subscriptions.md#operar-en-la-interfaz-de-learn).
 - **Reservas y check-ins:** distinguí la reserva de una plaza de la asistencia
   registrada. Usá `mark_booking_attended` sólo cuando se solicita registrar la
   asistencia. Crear una reserva pasada puede generar un check-in
@@ -79,12 +75,11 @@ de la tool conectada.
 
 1. Concretá escuela, recurso, cambio y efectos. La solicitud explícita ya
    autoriza ese cambio; pedí aclaración sólo si falta una decisión que afecta
-   identidad, alcance o cobros. Para eliminar, cancelar o reembolsar, asegurate
+   identidad o alcance. Para eliminar o cancelar, asegurate
    de que el usuario haya pedido ese efecto concreto.
 2. Generá un UUID `request_id` nuevo por escritura. Si la respuesta es incierta,
    consultá `get_write_request` con esa clave antes de reintentar. Reutilizala
-   únicamente para repetir exactamente la misma operación; para efectos de
-   gateway seguí la conciliación de [suscripciones](references/subscriptions.md).
+   únicamente para repetir exactamente la misma operación.
 3. Para actualizar o eliminar, usá el `updated_at` recién leído como
    `expected_updated_at` cuando lo exija la tool. Ante conflicto, releé y
    conciliá el cambio antes de volver a escribir.
@@ -96,13 +91,18 @@ de la tool conectada.
 
 ## Límites y errores
 
-- Si falta una tool o el MCP no está disponible, explicá qué capacidad falta.
-  No sustituyas automáticamente el acceso por navegador, base de datos u otro MCP.
+- Para operaciones disponibles solo en la interfaz, indicá cómo llegar desde
+  la escuela autorizada. Si hay navegador y el usuario te autoriza, podés
+  abrir la pantalla, comprobar el registro y asistir con pasos permitidos.
+  Para iniciar o confirmar compras, cobros, reembolsos u otras operaciones
+  restringidas, cedé el control al usuario. Aplicá el mismo límite a cualquier
+  otra herramienta o integración.
+
 - Ante `forbidden` o `not_found`, no pruebes escuelas ni IDs ajenos a la selección.
 - `conflict` puede indicar una revisión vieja o una clave reutilizada con otra
   carga. Conservá la operación original y revisá ambas antes de reintentar.
   Ante `operation_uncertain`, consultá `get_write_request`; no dupliques
-  invitaciones, reservas ni acciones de cobro con una clave nueva.
+  invitaciones ni reservas con una clave nueva.
 - Respetá `Retry-After` para límites de frecuencia. Ante indisponibilidad de
   Accounts o del gateway, informá que el resultado no pudo verificarse.
 - Este plugin administra escuelas PADMA/DeROSE. No ofrece configuración global,

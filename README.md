@@ -10,7 +10,7 @@ trabajar con sus datos desde Codex y Claude Code.
 | [PADMA CRM](#padma-crm) (`padma-crm`) | Gestiona la relación con los contactos y el seguimiento comercial. Permite registrar comunicaciones, consultar métricas de conversión y administrar proyectos y tareas operativas. |
 | [PADMA MONEY](#padma-money) (`padma-money`) | Gestiona las finanzas del negocio. Permite consultar saldos y movimientos, administrar presupuestos y planes de pago, e identificar meses impagos. |
 | [Learn DeROSE](#learn-derose) (`learn-derose`) | Permite a cada alumno consultar clases y gestionar sus propias reservas. |
-| [PADMA LEARN](#padma-learn) (`padma-learn`) | Permite a los instructores administrar alumnos, accesos, suscripciones, publicaciones, cursos, reservas y asistencia. |
+| [PADMA LEARN](#padma-learn) (`padma-learn`) | Permite a instructores y administradores gestionar alumnos, accesos, publicaciones, cursos, reservas y asistencia, y consultar suscripciones. |
 | [`ebooks`](#ebooks) | Busca pasajes en DeROSE eBooks, verifica citas con enlaces al lector y consulta la nomenclatura de ásanas de Swásthya Yôga. |
 
 Instalá solo el producto que necesites. Para [cruzar datos](#cruces-entre-productos), conectá los productos que vayas a consultar.
@@ -151,13 +151,13 @@ El plugin docente sigue disponible por separado.
 
 ### PADMA LEARN
 
-Permite a los instructores administrar sus escuelas en
+Permite a instructores y administradores gestionar sus escuelas en
 [Learn](https://learn.derose.app/) mediante el servidor MCP `learn` y la skill
 `padma-learn`. Requiere que Learn tenga habilitado su MCP docente y que Accounts
 admita el scope `learn`; instalar este paquete no despliega esos cambios.
 
 Permite administrar publicaciones con contenido y enlaces suministrados,
-alumnos y accesos, suscripciones, cursos con módulos y sus miembros, reservas y check-ins.
+alumnos y accesos, cursos con módulos y sus miembros, reservas y check-ins.
 Incluye reportes estructurados de check-ins, reservas, distribución de check-ins
 y clases por instructor, conservando permisos, períodos y filtros de `/admin`.
 
@@ -167,21 +167,13 @@ a la plantilla nueva cuando el cambio se resuelve por vigencia de grants.
 Los cambios de precio se gestionan por separado. Consultá
 [el flujo de cambio programado](plugins/padma-learn/skills/padma-learn/references/mcp-operations.md#cambiar-una-plantilla-de-acceso-desde-una-fecha-futura).
 
-Cuando el servidor conectado expone las tools de precios para invitados, permite
-consultar y cambiar el default escolar, listar templates de pago elegibles y
-configurar cada clase para heredar, ser sin costo o usar un template específico.
-Las lecturas muestran el precio efectivo; sin cobro se conserva la confirmación
-manual. Actualizar el plugin no despliega estas capacidades en Learn.
-
 Cuando el servidor conectado anuncia las tools de módulos, permite crearlos,
 renombrarlos, reordenarlos y eliminarlos, además de asignar o quitar contenido
 de cada módulo. Eliminar un módulo conserva sus publicaciones en el curso sin
 módulo. Estas operaciones requieren el soporte correspondiente desplegado en
 Learn; el plugin comprueba las tools y campos disponibles antes de usarlos.
 
-Las operaciones de suscripciones respetan las reglas existentes de Stripe,
-MercadoPago y suscripciones manuales. Podés consultar aumentos programados,
-otros cambios pendientes y el historial de cambios de suscripciones.
+El MCP permite consultar suscripciones, pagos y cambios programados. Gestioná cambios de suscripción y precios para invitados en la interfaz de administración de Learn. La skill puede guiarte hasta el registro correcto.
 
 No administra cuentas de teachers ni configuración global; no automatiza
 duplicación avanzada, híbridos, reuniones Zoom ni grabaciones. Las reservas
@@ -198,8 +190,8 @@ personales de alumnos usan su integración propia.
    `get_account_context` de la escuela seleccionada. El teacher debe existir y
    conservar su vinculación en Learn.
 
-El recurso predeterminado es `https://learn.derose.app/mcp`; la alternativa
-PADMA es `https://learn.padm.am/mcp`. Al cambiar el endpoint, la URL configurada,
+El recurso predeterminado es `https://learn.derose.app/mcp/teaching`; la alternativa
+PADMA es `https://learn.padm.am/mcp/teaching`. Al cambiar el endpoint, la URL configurada,
 el resource OAuth y la dependencia de la skill deben coincidir. Cada recurso
 requiere su grant: una conexión CRM o Money no autoriza Learn.
 
