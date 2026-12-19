@@ -7,25 +7,29 @@ trabajar con sus datos desde Codex y Claude Code.
 
 | Plugin | Responsabilidad |
 | --- | --- |
-| [`crm`](#crm) | Gestiona la relación con los contactos y el seguimiento comercial. Permite registrar comunicaciones, consultar métricas de conversión y administrar proyectos y tareas operativas. |
-| [`money`](#money) | Gestiona las finanzas del negocio. Permite consultar saldos y movimientos, administrar presupuestos y planes de pago, e identificar meses impagos. |
-| [`learn-derose`](#learn-derose) | Permite a cada alumno consultar clases y gestionar sus propias reservas. |
-| [`learn`](#learn) | Gestiona la actividad educativa de la escuela. Permite administrar alumnos, accesos, suscripciones, publicaciones, cursos, reservas y asistencia. |
+| [PADMA CRM](#padma-crm) (`padma-crm`) | Gestiona la relación con los contactos y el seguimiento comercial. Permite registrar comunicaciones, consultar métricas de conversión y administrar proyectos y tareas operativas. |
+| [PADMA MONEY](#padma-money) (`padma-money`) | Gestiona las finanzas del negocio. Permite consultar saldos y movimientos, administrar presupuestos y planes de pago, e identificar meses impagos. |
+| [Learn DeROSE](#learn-derose) (`learn-derose`) | Permite a cada alumno consultar clases y gestionar sus propias reservas. |
+| [PADMA LEARN](#padma-learn) (`padma-learn`) | Permite a los instructores administrar alumnos, accesos, suscripciones, publicaciones, cursos, reservas y asistencia. |
 | [`ebooks`](#ebooks) | Busca pasajes en DeROSE eBooks, verifica citas con enlaces al lector y consulta la nomenclatura de ásanas de Swásthya Yôga. |
 
 Instalá solo el producto que necesites. Para [cruzar datos](#cruces-entre-productos), conectá los productos que vayas a consultar.
+
+Si ya tenías instalados `crm`, `money` o `learn`, reemplazalos por
+`padma-crm`, `padma-money` o `padma-learn`, respectivamente. Evitá activar
+ambas versiones a la vez porque usan los mismos servidores MCP.
 
 Para la gestión semanal de una escuela o estudio, los plugins de producto
 incluyen skills específicas que podés invocar con estos pedidos.
 
 | Plugin | Skill | Ejemplo |
 | --- | --- | --- |
-| `crm` | [Seguimiento de pruebas](plugins/crm/skills/seguimiento-de-pruebas/SKILL.md) | «¿A quién conviene contactar hoy después de una clase de prueba?» |
-| `crm` | [Configurar el asistente de WhatsApp](plugins/crm/skills/configurar-asistente-whatsapp/SKILL.md) | «Entrevistame y ajustá el asistente con ejemplos anonimizados de nuestros chats. Compará las dos versiones en el simulador y probá la nueva con otros casos.» |
-| `crm` | [Pendientes del equipo](plugins/crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
-| `money` | [Configuración inicial de Money](plugins/money/skills/configuracion-inicial-money/SKILL.md) | «Estamos empezando. Preguntame cómo funciona la escuela y proponé cuentas y categorías». |
-| `money` | [Revisión de mensualidades](plugins/money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |
-| `learn` | [Revisión de asistencia](plugins/learn/skills/revision-de-asistencia/SKILL.md) | «Compará las últimas dos semanas completas y decime qué clases u horarios revisar». |
+| `padma-crm` | [Seguimiento de pruebas](plugins/padma-crm/skills/seguimiento-de-pruebas/SKILL.md) | «¿A quién conviene contactar hoy después de una clase de prueba?» |
+| `padma-crm` | [Configurar el asistente de WhatsApp](plugins/padma-crm/skills/configurar-asistente-whatsapp/SKILL.md) | «Entrevistame y ajustá el asistente con ejemplos anonimizados de nuestros chats. Compará las dos versiones en el simulador y probá la nueva con otros casos.» |
+| `padma-crm` | [Pendientes del equipo](plugins/padma-crm/skills/pendientes-del-equipo/SKILL.md) | «¿Qué quedó trabado esta semana y qué tareas vencen pronto?» |
+| `padma-money` | [Configuración inicial de Money](plugins/padma-money/skills/configuracion-inicial-money/SKILL.md) | «Estamos empezando. Preguntame cómo funciona la escuela y proponé cuentas y categorías». |
+| `padma-money` | [Revisión de mensualidades](plugins/padma-money/skills/revision-de-mensualidades/SKILL.md) | «Mostrame qué alumnos tienen mensualidades vencidas y de qué meses se trata». |
+| `padma-learn` | [Revisión de asistencia](plugins/padma-learn/skills/revision-de-asistencia/SKILL.md) | «Compará las últimas dos semanas completas y decime qué clases u horarios revisar». |
 | `ebooks` | [Buscar y citar en DeROSE eBooks](plugins/ebooks/skills/buscar-y-citar-ebooks/SKILL.md) | «¿Qué dice DeRose sobre la relación entre la respiración y las emociones? Citá los pasajes con enlaces al lector». |
 | `ebooks` | [Nombres de ásanas de Swásthya Yôga](plugins/ebooks/skills/asana-names-swasthya-yoga/SKILL.md) | «Verificá los nombres y las variantes de los ásanas de esta secuencia». |
 
@@ -36,7 +40,7 @@ Este repositorio publica catálogos específicos para cada cliente. Ambos
 instalan los mismos plugins, skills y conexiones MCP con las aplicaciones de
 PADMA.
 
-Para instalar CRM, PADMA Learn, Learn DeROSE o Money en Codex o Claude Code, elegí el plugin
+Para instalar PADMA CRM, PADMA LEARN, Learn DeROSE o PADMA MONEY en Codex o Claude Code, elegí el plugin
 en el marketplace y autorizá el acceso cuando se abra OAuth. El plugin
 incluye la dirección del servidor MCP. Si ya lo tenías instalado, actualizalo
 y abrí una sesión nueva.
@@ -80,9 +84,10 @@ Necesitás una versión reciente de Claude Code con soporte para plugins.
 
 ```bash
 claude plugin marketplace add dwaynemac/padma-ai-plugins
-claude plugin install crm@padma-ai-plugins
-claude plugin install money@padma-ai-plugins
-claude plugin install learn@padma-ai-plugins
+claude plugin install padma-crm@padma-ai-plugins
+claude plugin install padma-money@padma-ai-plugins
+claude plugin install padma-learn@padma-ai-plugins
+claude plugin install learn-derose@padma-ai-plugins
 claude plugin install ebooks@padma-ai-plugins
 ```
 
@@ -105,15 +110,15 @@ Claude Code.
 desde PADMA en una sola operación, elegí `/plugin` → **Marketplaces** →
 **padma-ai-plugins** → **Update marketplace**. Para hacerlo desde la terminal,
 refrescá el catálogo y después actualizá cada plugin instalado que quieras
-poner al día. Por ejemplo, para `money`:
+poner al día. Por ejemplo, para `padma-money`:
 
 ```bash
 claude plugin marketplace update padma-ai-plugins
-claude plugin update money@padma-ai-plugins
+claude plugin update padma-money@padma-ai-plugins
 ```
 
 El primer comando refresca el catálogo. El segundo actualiza la copia de
-`money` en disco. Para cargar cambios hechos desde la terminal, ejecutá
+`padma-money` en disco. Para cargar cambios hechos desde la terminal, ejecutá
 `/reload-plugins` en la sesión abierta o volvé a iniciar Claude Code. Si hiciste
 los cambios desde el panel `/plugin`, Claude Code intenta aplicarlos al cerrar
 el panel y te avisa si queda una recarga pendiente.
@@ -144,9 +149,9 @@ Los clientes locales necesitan registro OAuth con retorno a localhost y PKCE.
 Para ChatGPT usamos el [paquete portable de alumnos](docs/learn-derose-publication.md).
 El plugin docente sigue disponible por separado.
 
-### Learn
+### PADMA LEARN
 
-Conecta al teacher con la administración de sus escuelas en
+Permite a los instructores administrar sus escuelas en
 [Learn](https://learn.derose.app/) mediante el servidor MCP `learn` y la skill
 `padma-learn`. Requiere que Learn tenga habilitado su MCP docente y que Accounts
 admita el scope `learn`; instalar este paquete no despliega esos cambios.
@@ -160,7 +165,7 @@ Para cambiar el acceso de un alumno desde una fecha futura, usá `padma-learn`.
 La skill puede programar el fin del permiso actual y el inicio de uno vinculado
 a la plantilla nueva cuando el cambio se resuelve por vigencia de grants.
 Los cambios de precio se gestionan por separado. Consultá
-[el flujo de cambio programado](plugins/learn/skills/padma-learn/references/mcp-operations.md#cambiar-una-plantilla-de-acceso-desde-una-fecha-futura).
+[el flujo de cambio programado](plugins/padma-learn/skills/padma-learn/references/mcp-operations.md#cambiar-una-plantilla-de-acceso-desde-una-fecha-futura).
 
 Cuando el servidor conectado expone las tools de precios para invitados, permite
 consultar y cambiar el default escolar, listar templates de pago elegibles y
@@ -184,7 +189,7 @@ personales de alumnos usan su integración propia.
 
 #### Configurar el acceso
 
-1. Instalá `learn` e iniciá una tarea nueva.
+1. Instalá `padma-learn` e iniciá una tarea nueva.
 2. Conectá el MCP mediante Accounts OAuth con tu usuario de PADMA habilitado
    como docente en Learn. El cliente descubre CIMD/DCR y usa PKCE; no configures
    un Client ID ni un Client Secret compartidos.
@@ -202,8 +207,8 @@ Toda escritura usa `request_id` para reintentos; las modificaciones y
 eliminaciones comprueban la revisión vigente con `expected_updated_at`.
 La skill enseña a releer el resultado y distinguir cambios locales, efectos
 confirmados por gateways y sincronizaciones pendientes.
-Consultá el [contrato de operaciones](plugins/learn/skills/padma-learn/references/mcp-operations.md)
-y la [guía de reportes](plugins/learn/skills/padma-learn/references/reports.md).
+Consultá el [contrato de operaciones](plugins/padma-learn/skills/padma-learn/references/mcp-operations.md)
+y la [guía de reportes](plugins/padma-learn/skills/padma-learn/references/reports.md).
 
 ### eBooks
 
@@ -241,9 +246,9 @@ se pudo verificar y qué quedó pendiente.
 
 | Empezá en | Primera consulta posible | Otra consulta posible |
 | --- | --- | --- |
-| [CRM](plugins/crm/skills/crm-con-learn-y-money/SKILL.md) | ¿Qué contactos de prueba asistieron según Learn? | ¿Cuáles registran pagos en Money? |
-| [Learn docente](plugins/learn/skills/learn-con-crm-y-money/SKILL.md) | ¿Quién contactó en CRM a los alumnos ausentes? | ¿Qué meses adeudan en Money? |
-| [Money](plugins/money/skills/money-con-crm-y-learn/SKILL.md) | ¿Qué compromisos de pago figuran en CRM? | ¿Quiénes siguen asistiendo según Learn? |
+| [CRM](plugins/padma-crm/skills/crm-con-learn-y-money/SKILL.md) | ¿Qué contactos de prueba asistieron según Learn? | ¿Cuáles registran pagos en Money? |
+| [Learn docente](plugins/padma-learn/skills/learn-con-crm-y-money/SKILL.md) | ¿Quién contactó en CRM a los alumnos ausentes? | ¿Qué meses adeudan en Money? |
+| [Money](plugins/padma-money/skills/money-con-crm-y-learn/SKILL.md) | ¿Qué compromisos de pago figuran en CRM? | ¿Quiénes siguen asistiendo según Learn? |
 
 #### Análisis integral de contactos y escuelas
 
@@ -307,18 +312,18 @@ Si los datos faltan o se contradicen, mantené separados los registros.
 Las coincidencias por nombre o correo solo sirven para buscar candidatos.
 El acceso actual se verifica en Learn y los cobros registrados en Money.
 
-### Money
+### PADMA MONEY
 
-Conecta el agente con [PADMA Money](https://money.derose.app/) mediante su servidor MCP oficial.
+Conecta el agente con [PADMA MONEY](https://money.derose.app/) mediante su servidor MCP oficial.
 
 Permite:
 
 - descubrir y seleccionar entre los negocios autorizados por OAuth;
-- revisar [cotizaciones mensuales](plugins/money/skills/padma-money/references/mcp-operations.md#cotizaciones-mensuales), detectar faltantes, comparar valores con el proveedor y guardarlos con confirmación;
+- revisar [cotizaciones mensuales](plugins/padma-money/skills/padma-money/references/mcp-operations.md#cotizaciones-mensuales), detectar faltantes, comparar valores con el proveedor y guardarlos con confirmación;
 - consultar saldos de cuentas al cierre de una fecha, en la zona horaria del negocio y la moneda de cada cuenta;
 - consultar cuentas, categorías, contactos enriquecidos con docente, Learn ID, LTV y plan actual, y movimientos;
 - identificar planes con o sin deuda de pagos en un rango mensual inclusivo de hasta 36 meses, incluidos planes ya terminados;
-- consultar y ajustar [lo previsto para un mes específico de un plan](plugins/money/skills/padma-money/references/mcp-operations.md#expectativa-de-un-mes-de-un-plan)
+- consultar y ajustar [lo previsto para un mes específico de un plan](plugins/padma-money/skills/padma-money/references/mcp-operations.md#expectativa-de-un-mes-de-un-plan)
 - buscar contactos por `padma_id` exacto y movimientos por `contact_padma_id`;
 - filtrar movimientos por una o más categorías junto con todas sus subcategorías;
 - analizar gastos, ingresos, períodos y posibles anomalías;
@@ -331,7 +336,7 @@ Para empezar, usá `$configuracion-inicial-money`. El agente pregunta cómo cobr
 
 El plugin incluye la skill `padma-money`, que enseña al agente el modelo financiero de Money, sus workflows seguros y las limitaciones reales de las herramientas disponibles.
 
-Para consultar un saldo por fecha, usá `get_account_balance` con el `account_id` de `list_accounts` y una fecha `YYYY-MM-DD`. Incluye ese día completo; admite cuentas archivadas y excluye pendientes. Consultá el [contrato y ejemplo](plugins/money/skills/padma-money/references/mcp-operations.md#saldo-de-cuenta-en-get_account_balance).
+Para consultar un saldo por fecha, usá `get_account_balance` con el `account_id` de `list_accounts` y una fecha `YYYY-MM-DD`. Incluye ese día completo; admite cuentas archivadas y excluye pendientes. Consultá el [contrato y ejemplo](plugins/padma-money/skills/padma-money/references/mcp-operations.md#saldo-de-cuenta-en-get_account_balance).
 
 Para buscar deuda de planes, usá `search_plans` con `has_debt: true` y ambas
 fechas `from`/`to` en formato `YYYY-MM-DD`. Los días se normalizan al mes. Para
@@ -342,7 +347,7 @@ día de vencimiento configurado. `has_debt: false` devuelve el complemento entre
 los planes activos en el rango. Omitirlo permite buscar todos esos planes.
 Por defecto, el seguimiento de mensualidades respeta el mes de inicio del control de deuda de cada negocio. Para revisar también meses anteriores dentro del rango, usá `include_historical_debt: true`.
 El filtro devuelve planes y la revisión de mensualidades consulta cada mes
-para identificar los impagos. Consultá el [contrato completo y los ejemplos](plugins/money/skills/padma-money/references/mcp-operations.md#deuda-de-pagos-en-search_plans).
+para identificar los impagos. Consultá el [contrato completo y los ejemplos](plugins/padma-money/skills/padma-money/references/mcp-operations.md#deuda-de-pagos-en-search_plans).
 
 #### Configurar el acceso
 
@@ -360,7 +365,7 @@ Si una instalación anterior tenía un Client ID OAuth estático, actualizá el
 plugin, eliminá esa configuración y desconectá/reconectá Money para que el
 cliente use DCR.
 
-### CRM
+### PADMA CRM
 
 Conecta el agente con [PADMA CRM](https://crm.derose.app/) mediante su servidor
 MCP oficial.
@@ -383,10 +388,10 @@ Permite:
 - crear propiedades de sistema o de texto personalizadas sin duplicar valores normalizados;
 - crear comunicaciones idempotentes bajo el usuario autenticado;
 - corregir campos editables de una comunicación existente sin cambiar su contacto, autor ni metadatos de idempotencia;
-- consultar campañas de email, crear y editar borradores, enviar una prueba y confirmar un envío inmediato o programado cuando el servidor expone las herramientas de CRM MCP 2.3.0. Consultá el [contrato de campañas](plugins/crm/skills/padma-crm/references/mcp-operations.md#email-campaigns);
-- configurar y probar el [asistente de WhatsApp](plugins/crm/skills/padma-crm/references/mcp-operations.md#whatsapp-assistant) como administrador con CRM MCP 2.4.0. Podés ajustar las instrucciones, los datos de la escuela, las derivaciones y el público, y elegir el modo de cada línea. Activar respuestas automáticas requiere confirmar cada número;
+- consultar campañas de email, crear y editar borradores, enviar una prueba y confirmar un envío inmediato o programado cuando el servidor expone las herramientas de CRM MCP 2.3.0. Consultá el [contrato de campañas](plugins/padma-crm/skills/padma-crm/references/mcp-operations.md#email-campaigns);
+- configurar y probar el [asistente de WhatsApp](plugins/padma-crm/skills/padma-crm/references/mcp-operations.md#whatsapp-assistant) como administrador con CRM MCP 2.4.0. Podés ajustar las instrucciones, los datos de la escuela, las derivaciones y el público, y elegir el modo de cada línea. Activar respuestas automáticas requiere confirmar cada número;
 - listar conversaciones de WhatsApp Business, leer su historial sin marcarlas como leídas y consultar nuevos mensajes entrantes en líneas habilitadas para MCP (CRM MCP 2.2.0);
-- responder con texto en conversaciones existentes, agregar o quitar reacciones y consultar el estado de envío y entrega, según los permisos y la ventana de respuesta de 24 horas. Consultá el [contrato de WhatsApp Business](plugins/crm/skills/padma-crm/references/mcp-operations.md#whatsapp-business).
+- responder con texto en conversaciones existentes, agregar o quitar reacciones y consultar el estado de envío y entrega, según los permisos y la ventana de respuesta de 24 horas. Consultá el [contrato de WhatsApp Business](plugins/padma-crm/skills/padma-crm/references/mcp-operations.md#whatsapp-business).
 - crear comentarios visibles para la cuenta en el contacto seleccionado;
 - listar y administrar proyectos operativos compartidos, sus miembros y el orden de sus secciones según el rol del usuario;
 - crear y ordenar secciones de proyectos con `create_operations_project_section` y `reorder_operations_project_sections` (CRM MCP 1.20.0 o posterior), con permiso de escritura y rol admin o director; descubrir y reutilizar las secciones existentes, enviar la lista completa de IDs al ordenar y verificar cada cambio mediante lectura, sin mover tareas;
@@ -447,7 +452,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 - “Tomá el `padma_id` de este contacto de CRM y mostrame su docente, Learn ID, LTV y plan actual en Money.”
 - “¿Qué parte de esta consulta corresponde a CRM, Money o Learn?”
 
-### Money
+### PADMA MONEY
 
 - “Compará la cotización de USD a ARS de noviembre con la del proveedor sin guardar cambios.”
 - “Mostrame el saldo de la cuenta Caja al cierre del 31 de octubre de 2026.”
@@ -466,7 +471,7 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 - “Compará este mes con el anterior y explicá las variaciones relevantes.”
 - “Revisá esta cuenta contra el extracto y listá las diferencias sin modificar nada.”
 
-### CRM
+### PADMA CRM
 
 - “Buscá a Ana por email en la cuenta de Cerviño.”
 - “¿Quién cumple años hoy en esta cuenta?”
@@ -510,10 +515,11 @@ Se pueden publicar comentarios; no se pueden editar ni eliminar mediante MCP.
 .agents/plugins/marketplace.json   catálogo de Codex
 .claude-plugin/marketplace.json    catálogo de Claude Code
 plugins/                           plugins instalables
-  money/                           integración MCP con PADMA Money
-  crm/                             integración MCP con PADMA CRM
-  learn/                           integración MCP docente con Learn
-portable/                          manifiestos portables de CRM, PADMA Learn, Learn DeROSE y Money
+  padma-money/                     integración MCP con PADMA MONEY
+  padma-crm/                       integración MCP con PADMA CRM
+  padma-learn/                     PADMA LEARN para instructores
+  learn-derose/                    Learn DeROSE para alumnos
+portable/                          manifiestos portables de CRM, PADMA LEARN, Learn DeROSE y Money
 ```
 
 Los catálogos no son intercambiables: cada cliente usa un esquema de

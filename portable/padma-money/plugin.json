@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "padma-money",
+  "version": "0.1.24+codex.20261219123005",
+  "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA MONEY businesses, including monthly plan expectations and provider-based exchange rate refreshes. Optionally compare Money data with separately authorized CRM and Learn sources.",
+  "author": {
+    "name": "HARAPPA srl"
+  },
+  "homepage": "https://app.notion.com/p/d3f8c1b5da5c44be8ec38d06891c185c",
+  "repository": "https://github.com/dwaynemac/padma-ai-plugins",
+  "keywords": [
+    "money",
+    "finance",
+    "padma",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PADMA MONEY",
+        "shortDescription": "Consultá y administrá Money con MCP",
+        "longDescription": "Guía a las escuelas en la configuración inicial de cuentas y categorías. Conecta Codex con los negocios autorizados de Money para consultar cuentas y sus saldos al cierre de una fecha en la zona horaria del negocio, categorías, sus árboles y presupuestos mensuales multimoneda, contactos por PADMA ID con docente, Learn ID, LTV y plan actual, movimientos y reportes, y realizar cambios financieros —incluido configurar presupuestos, dividir, revertir divisiones y eliminar movimientos o reglas recurrentes— con confirmación, idempotencia y verificación. También permite buscar planes con o sin deuda de pagos dentro de un rango mensual explícito de hasta 36 meses y ajustar lo previsto para un mes específico. Permite consultar cotizaciones mensuales, detectar faltantes y comparar o actualizar valores con el proveedor. Con las conexiones correspondientes, podés cruzar planes, deuda o movimientos con comunicaciones, accesos o asistencia en CRM y Learn.",
+        "developerName": "HARAPPA srl",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://money.derose.app/",
+        "defaultPrompt": [
+          "Mostrame el saldo de la cuenta Caja al cierre del 31 de octubre de 2026.",
+          "Mostrame los planes con deuda de pagos de enero a marzo de 2026, incluidos los que ya terminaron.",
+          "Listá los negocios de Money que tengo autorizados.",
+          "Ayudame a configurar las primeras cuentas y categorías de mi escuela.",
+          "Analizá los movimientos del último mes.",
+          "Buscá los movimientos asociados a este PADMA ID.",
+          "Buscá este contacto y mostrame su docente, Learn ID, LTV y plan actual.",
+          "Mostrame los movimientos de esta categoría y todas sus subcategorías.",
+          "Configurá un presupuesto mensual en USD para esta categoría después de mostrarme el cambio.",
+          "Prorrateá un gasto en varios meses después de mostrarme las cuotas."
+        ],
+        "brandColor": "#22C55E"
+      }
+    }
+  }
+}

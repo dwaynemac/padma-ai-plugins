@@ -9,7 +9,7 @@ require "open3"
 
 class MarketplaceCompatibilityTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
-  PORTABLE_PLUGINS = %w[crm learn learn-derose money].freeze
+  PORTABLE_PLUGINS = %w[padma-crm padma-learn learn-derose padma-money].freeze
   AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
   AGENT_PLUGIN_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
   PORTABLE_MANIFEST_FIELDS = %w[
@@ -74,21 +74,33 @@ class MarketplaceCompatibilityTest < Minitest::Test
     end
   end
 
+  def test_product_names_match_across_clients
+    PORTABLE_PLUGINS.each do |name|
+      display = name == "learn-derose" ? "Learn DeROSE" : name.tr("-", " ").upcase
+      assert_equal display, read_json("portable/#{name}/plugin.json").dig("extensions", "com.openai", "interface", "displayName")
+      assert_equal display, read_json("plugins/#{name}/.codex-plugin/plugin.json").dig("interface", "displayName")
+      skill = YAML.safe_load_file(File.join(ROOT, "plugins", name, "skills", name, "agents/openai.yaml"))
+      assert_equal display, skill.dig("interface", "display_name")
+    end
+  end
+
   def test_cross_product_skills_ship_with_only_their_own_server
     refute_path_exists File.join(ROOT, "plugins/padma")
     names = read_json(".agents/plugins/marketplace.json").fetch("plugins").map { |entry| entry.fetch("name") }
     refute_includes names, "padma"
     products = %w[crm learn money]
-    products.each do |name|
+    products.each do |server|
+      name = "padma-#{server}"
+      refute_includes names, server
       assert_includes names, name
       servers = read_json("plugins/#{name}/.mcp.json").fetch("mcpServers")
-      assert_equal [name], servers.keys
-      skill = "#{name}-con-#{(products - [name]).join("-y-")}"
+      assert_equal [server], servers.keys
+      skill = "#{server}-con-#{(products - [server]).join("-y-")}"
       dir = File.join(ROOT, "plugins", name, "skills", skill)
       assert_path_exists File.join(dir, "SKILL.md")
       metadata = YAML.safe_load_file(File.join(dir, "agents/openai.yaml"))
       tools = metadata.fetch("dependencies").fetch("tools")
-      assert_equal [[name, servers.fetch(name).fetch("url")]], tools.map { |tool| tool.values_at("value", "url") }
+      assert_equal [[server, servers.fetch(server).fetch("url")]], tools.map { |tool| tool.values_at("value", "url") }
     end
   end
 
@@ -97,7 +109,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
       %w[plugin.json mcp.json].each do |file|
         refute_path_exists File.join(ROOT, "plugins", name, file)
       end
-      server = read_json("plugins/#{name}/.mcp.json").fetch("mcpServers").fetch(name)
+      server = read_json("plugins/#{name}/.mcp.json").fetch("mcpServers").fetch(name.delete_prefix("padma-"))
       assert_equal "http", server.fetch("type")
       assert_equal %w[type url], server.keys.sort
       assert_equal "./.mcp.json", read_json("plugins/#{name}/.codex-plugin/plugin.json").fetch("mcpServers")
@@ -117,13 +129,20 @@ class MarketplaceCompatibilityTest < Minitest::Test
         shared = Dir.glob("{skills,assets}/**/*", base: File.join(ROOT, "plugins", name))
                     .select { |path| File.file?(File.join(ROOT, "plugins", name, path)) }
         assert_equal (shared + %w[plugin.json mcp.json]).sort, entries.lines.map(&:chomp).sort
-        next unless name == "learn-derose"
+        manifest = read_json("portable/#{name}/plugin.json")
+        assert_equal manifest, JSON.parse(IO.popen(["unzip", "-p", zip, "plugin.json"], &:read))
+        next unless %w[padma-crm learn-derose].include?(name)
 
         openai = zip.delete_suffix(".zip") + "-openai.zip"
         assert_equal entries.lines.sort, IO.popen(["unzip", "-Z1", openai], &:readlines).sort
         mcp = read_json("portable/#{name}/mcp.json")
         assert_equal mcp, JSON.parse(IO.popen(["unzip", "-p", zip, "mcp.json"], &:read))
-        mcp["mcpServers"][name]["extensions"] = {"com.openai" => {"auth" => read_json("portable/#{name}/openai-auth.json")}}
+        if name == "padma-crm"
+          manifest["name"] = "crm"
+        else
+          mcp["mcpServers"][name]["extensions"] = {"com.openai" => {"auth" => read_json("portable/#{name}/openai-auth.json")}}
+        end
+        assert_equal manifest, JSON.parse(IO.popen(["unzip", "-p", openai, "plugin.json"], &:read))
         assert_equal mcp, JSON.parse(IO.popen(["unzip", "-p", openai, "mcp.json"], &:read))
       end
     end
@@ -131,10 +150,10 @@ class MarketplaceCompatibilityTest < Minitest::Test
 
   def test_remote_padma_plugins_declare_oauth_for_openai_hosts
     PORTABLE_PLUGINS.each do |name|
-      server = read_json("portable/#{name}/mcp.json").fetch("mcpServers").fetch(name)
+      server = read_json("portable/#{name}/mcp.json").fetch("mcpServers").fetch(name.delete_prefix("padma-"))
       auth = name == "learn-derose" ? read_json("portable/learn-derose/openai-auth.json") : server.dig("extensions", "com.openai", "auth")
       assert_equal "oauth", auth.fetch("type")
-      next unless name == "crm"
+      next unless name == "padma-crm"
 
       client = auth.fetch("client")
       assert_equal "provided", client.fetch("mode")
@@ -172,7 +191,6 @@ class MarketplaceCompatibilityTest < Minitest::Test
     metadata = read_json("portable/learn-derose/plugin.json").dig("extensions", "com.openai")
     codex = read_json("plugins/learn-derose/.codex-plugin/plugin.json")
     assert_equal metadata, codex.dig("extensions", "com.openai").merge("interface" => codex.fetch("interface"))
-    assert_equal "Learn DeROSE", metadata.dig("interface", "displayName")
     cases = metadata.dig("review", "test_cases")
     assert_equal 5, cases.fetch("positive").length
     assert_equal 3, cases.fetch("negative").length
@@ -189,8 +207,8 @@ class MarketplaceCompatibilityTest < Minitest::Test
   end
 
   def test_crm_review_and_publication_metadata_match_portable_package
-    portable = read_json("portable/crm/plugin.json").fetch("extensions").fetch("com.openai")
-    codex = read_json("plugins/crm/.codex-plugin/plugin.json")
+    portable = read_json("portable/padma-crm/plugin.json").fetch("extensions").fetch("com.openai")
+    codex = read_json("plugins/padma-crm/.codex-plugin/plugin.json")
 
     assert_equal portable.fetch("interface"), codex.fetch("interface")
     %w[review publication].each do |field|

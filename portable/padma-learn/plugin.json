@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "padma-learn",
+  "version": "0.1.12",
+  "description": "PADMA LEARN para instructores permite administrar escuelas autorizadas mediante el MCP docente: publicaciones, alumnos, accesos, suscripciones, cursos, módulos, miembros, reservas, precios para invitados, check-ins y reportes de asistencia. Podés cruzar datos con CRM y Money si autorizás cada conexión.",
+  "author": {
+    "name": "HARAPPA srl"
+  },
+  "homepage": "https://learn.derose.app/",
+  "repository": "https://github.com/dwaynemac/padma-ai-plugins",
+  "keywords": [
+    "learn",
+    "teachers",
+    "schools",
+    "padma",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PADMA LEARN",
+        "shortDescription": "Gestión de escuelas para instructores",
+        "longDescription": "Administrá publicaciones, alumnos y accesos, suscripciones, cursos, módulos y miembros, reservas, precios de reservas de invitados y check-ins de tus escuelas autorizadas. Consultá los reportes administrativos de asistencia con los mismos permisos que tu usuario docente. Con las conexiones correspondientes, podés cruzar alumnos, accesos o asistencia con seguimiento comercial o pagos en CRM y Money.",
+        "developerName": "HARAPPA srl",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://learn.derose.app/",
+        "defaultPrompt": [
+          "Listá mis escuelas autorizadas de Learn.",
+          "Mostrame las reservas de esta semana en mi escuela.",
+          "Consultá el reporte de check-ins del último mes.",
+          "Mostrame los aumentos de suscripciones programados en mi escuela.",
+          "¿Cómo programo un cambio de plantilla de acceso para un alumno?"
+        ]
+      }
+    }
+  }
+}

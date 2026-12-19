@@ -1,15 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "padma-ai-plugins",
-  "description": "Plugins for PADMA CRM, Money, Learn, and DeROSE eBooks in Claude Code.",
+  "description": "PADMA CRM, PADMA MONEY, PADMA LEARN para instructores, Learn DeROSE para alumnos y DeROSE eBooks para Claude Code.",
   "owner": {
     "name": "HARAPPA srl"
   },
   "plugins": [
     {
-      "name": "learn",
-      "source": "./plugins/learn",
-      "description": "Administer authorized Learn schools through the teacher MCP: publications, students and access, subscriptions, courses, modules and members, bookings, guest booking pricing, check-ins, and attendance reports. Optional comparisons with separately authorized CRM and Money data."
+      "name": "padma-learn",
+      "source": "./plugins/padma-learn",
+      "description": "PADMA LEARN para instructores permite administrar escuelas autorizadas mediante el MCP docente: publicaciones, alumnos, accesos, suscripciones, cursos, módulos, miembros, reservas, precios para invitados, check-ins y reportes de asistencia. Podés cruzar datos con CRM y Money si autorizás cada conexión."
     },
     {
       "name": "learn-derose",
@@ -22,13 +22,13 @@
       "description": "Buscá y citá pasajes de DeROSE eBooks con enlaces al lector y consultá la nomenclatura de ásanas de Swásthya Yôga."
     },
     {
-      "name": "money",
-      "source": "./plugins/money",
-      "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA Money businesses, including expectations for individual plan months. Optional comparisons with separately authorized CRM and Learn data."
+      "name": "padma-money",
+      "source": "./plugins/padma-money",
+      "description": "Set up school accounts and categories, consult account balances at a date, enriched contacts, and plans with payment debt, and manage authorized PADMA MONEY businesses, including expectations for individual plan months. Optional comparisons with separately authorized CRM and Learn data."
     },
     {
-      "name": "crm",
-      "source": "./plugins/crm",
+      "name": "padma-crm",
+      "source": "./plugins/padma-crm",
       "description": "Consult authorized PADMA CRM contacts, Operations project members and sections, multi-project tasks, collaborators, recurrence, comments, task change history, activity, statistics, and funnel data, and safely create or update supported records. Optional comparisons with separately authorized Learn and Money data."
     }
   ]

@@ -56,14 +56,16 @@ delgados: describen conexiones, contexto y workflows seguros.
 
 ## Límites de cada plugin
 
-- `crm` es dueño de la conexión `crm` y de los workflows de contactos,
+- `padma-crm` es dueño de la conexión `crm` y de los workflows de contactos,
   actividad, estadísticas y funnel comercial.
-- `money` es dueño de la conexión `money` y de los workflows financieros.
-- `learn` es dueño de la conexión `learn` y de la administración docente de
+- `padma-money` es dueño de la conexión `money` y de los workflows financieros.
+- `padma-learn` es dueño de la conexión `learn` y de la administración docente de
   publicaciones, alumnos, accesos, suscripciones, cursos y asistencia.
 - CRM, Learn y Money incluyen cada uno su propia skill para consultar los
   otros dos cuando estén autorizados. Mantené las guías de identidad y
   permisos alineadas en los tres paquetes autónomos.
+- Para PADMA CRM, preservá el nombre de paquete `crm` solo en el ZIP para
+  OpenAI Platform. Mantené `padma-crm` en los manifiestos fuente y catálogos.
 - Cada plugin declara únicamente su servidor. No agregues dependencias
   obligatorias de los otros productos para consultas individuales.
 - No simules acceso a Accounts u otros productos que no estén expuestos

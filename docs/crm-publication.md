@@ -1,10 +1,16 @@
 # Publicación de PADMA CRM
 
-Estado: preparación local. No enviado ni aprobado. Los casos incluidos son especificaciones de prueba, no resultados ejecutados.
+La ficha de PADMA CRM se publicó en OpenAI Platform como `crm` (versión 0.3.28).
+Conservá ese **Package name** al actualizar la misma ficha. El plugin de Codex,
+Claude Code y Agent Plugins y la skill principal se llaman `padma-crm`.
+
+El script genera dos ZIP. Para Platform usá únicamente el que termina en
+`-openai.zip`. En esa copia cambia solo `plugin.json` → `name` a `crm`.
+El nombre visible sigue siendo PADMA CRM y el servidor MCP sigue siendo `crm`.
 
 ## Plan y criterios de avance
 
-1. Ejecutar `rbenv exec ruby script/package_portable.rb` y revisar el ZIP de CRM en `output/portable/`. Conservar el nombre público PADMA CRM y el identificador `crm`.
+1. Ejecutar `rbenv exec ruby script/package_portable.rb` y revisar el ZIP `padma-crm-<versión>-openai.zip` en `output/portable/`. Verificar el nombre público PADMA CRM y distinguir el identificador local del publicado.
 2. Completar ficha: confirmar URLs públicas de privacidad y soporte, términos si corresponden, identidad del editor, recursos gráficos requeridos por el portal y países de distribución. No inventar URLs ni políticas. Los campos ausentes siguen pendientes.
 3. Revisar servidor: datos restringidos (en particular documentos gubernamentales), permisos por cuenta, esquemas, errores y las tres anotaciones explícitas de cada herramienta. Una instrucción en la skill no reemplaza controles del servidor. Resolver hallazgos antes de presentar el paquete.
 4. Preparar cuenta demo dedicada con datos sintéticos y acceso inmediato para revisores, sin MFA, códigos por email/SMS ni redes privadas. Mantener las credenciales fuera del repositorio y del ZIP; cargarlas solo en Review details.
@@ -26,7 +32,7 @@ Estado: preparación local. No enviado ni aprobado. Los casos incluidos son espe
 
 Ejecutar `rbenv exec ruby test/marketplace_compatibility_test.rb`, validar JSON/YAML y enlaces, y `git diff --check`.
 
-Paquete portable: incluir `plugin.json` y `mcp.json` desde `portable/crm/`, junto con `skills/` y el ícono de `assets/` desde `plugins/crm/`, sin carpeta contenedora, credenciales, `.git`, archivos locales o plugins Money/PADMA. El ZIP de preparación no es todavía un paquete listo para enviar: faltan datos de ficha, prueba real, video y resolución de hallazgos.
+Paquete portable: incluir `plugin.json` y `mcp.json` desde `portable/padma-crm/`, junto con `skills/` y el ícono de `assets/` desde `plugins/padma-crm/`, sin carpeta contenedora, credenciales, `.git`, archivos locales o plugins Money/PADMA. El ZIP de preparación no es todavía un paquete listo para enviar: faltan datos de ficha, prueba real, video y resolución de hallazgos.
 
 ## Fuentes
 

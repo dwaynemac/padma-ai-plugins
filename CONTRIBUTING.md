@@ -23,11 +23,15 @@ plugin.
 
 ## Paquetes portables
 
+Para actualizar [PADMA CRM en OpenAI Platform](docs/crm-publication.md),
+usá el ZIP con sufijo `-openai.zip`. Solo ese ZIP conserva el identificador
+publicado `crm`. El manifiesto fuente y los catálogos usan `padma-crm`.
+
 Para Learn DeROSE, el ZIP con sufijo `-openai.zip` incluye la configuración
 OAuth de `openai-auth.json` en el servidor MCP. El ZIP sin sufijo usa el
 esquema estándar de Agent Plugins 1.0, que no admite extensiones del servidor.
 
-Para CRM, PADMA Learn, Learn DeROSE y Money, guardá los manifiestos de Agent Plugins en
+Para CRM, PADMA LEARN, Learn DeROSE y Money, guardá los manifiestos de Agent Plugins en
 `portable/<nombre>/`. Codex prioriza el `plugin.json` de la raíz y rechaza
 las extensiones OAuth de `mcp.json` si las encuentra en el paquete nativo.
 Ambos marketplaces instalan directamente desde `plugins/<nombre>/`.
@@ -75,7 +79,7 @@ oficial:
 
 ```bash
 claude plugin validate .
-claude plugin validate ./plugins/crm
-claude plugin validate ./plugins/money
-claude plugin validate ./plugins/learn
+claude plugin validate ./plugins/padma-crm
+claude plugin validate ./plugins/padma-money
+claude plugin validate ./plugins/padma-learn
 ```

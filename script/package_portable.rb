@@ -12,7 +12,8 @@ Dir.chdir(root) do
   Dir.glob("portable/*/plugin.json").each do |manifest|
     metadata = File.dirname(manifest)
     name = File.basename(metadata)
-    version = JSON.parse(File.read(manifest)).fetch("version")
+    plugin = JSON.parse(File.read(manifest))
+    version = plugin.fetch("version")
     archive = File.join(output, "#{name}-#{version}.zip")
 
     Dir.mktmpdir("build-", output) do |tmp|
@@ -25,16 +26,22 @@ Dir.chdir(root) do
       File.rename(zip, archive)
       puts archive
 
-      # OpenAI requires server extensions that the Agent Plugins 1.0 schema rejects.
       auth = File.join(metadata, "openai-auth.json")
-      next unless File.file?(auth)
-
-      mcp = JSON.parse(File.read(File.join(metadata, "mcp.json")))
-      server = mcp.fetch("mcpServers").fetch(name)
-      server["extensions"] = {"com.openai" => {"auth" => JSON.parse(File.read(auth))}}
-      File.write(File.join(tmp, "mcp.json"), JSON.pretty_generate(mcp) + "\n")
+      if name == "padma-crm"
+        # Keep the package name of the existing PADMA CRM listing on OpenAI.
+        file = "plugin.json"
+        data = plugin.merge("name" => "crm")
+      elsif File.file?(auth)
+        file = "mcp.json"
+        data = JSON.parse(File.read(File.join(metadata, file)))
+        server = data.fetch("mcpServers").fetch(name)
+        server["extensions"] = {"com.openai" => {"auth" => JSON.parse(File.read(auth))}}
+      else
+        next
+      end
+      File.write(File.join(tmp, file), JSON.pretty_generate(data) + "\n")
       FileUtils.cp(archive, zip)
-      system("zip", "-qX", zip, "mcp.json", chdir: tmp, exception: true)
+      system("zip", "-qX", zip, file, chdir: tmp, exception: true)
       openai = File.join(output, "#{name}-#{version}-openai.zip")
       File.rename(zip, openai)
       puts openai

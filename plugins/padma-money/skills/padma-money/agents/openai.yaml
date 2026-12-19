@@ -1,0 +1,12 @@
+interface:
+  display_name: "PADMA MONEY"
+  short_description: "Consultar saldos y cotizaciones y ajustar planes en Money"
+  default_prompt: "Usá $padma-money para consultar saldos por fecha, comparar o actualizar cotizaciones mensuales con el proveedor, buscar planes con deuda según el inicio del control de cobranza o revisar y ajustar lo previsto para un mes de un plan."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "money"
+      description: "Servidor MCP remoto de PADMA MONEY"
+      transport: "streamable_http"
+      url: "https://money.derose.app/mcp"

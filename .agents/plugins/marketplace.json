@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "learn",
+      "name": "padma-learn",
       "source": {
         "source": "local",
-        "path": "./plugins/learn"
+        "path": "./plugins/padma-learn"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -41,10 +41,10 @@
       "category": "Productivity"
     },
     {
-      "name": "money",
+      "name": "padma-money",
       "source": {
         "source": "local",
-        "path": "./plugins/money"
+        "path": "./plugins/padma-money"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -53,10 +53,10 @@
       "category": "Productivity"
     },
     {
-      "name": "crm",
+      "name": "padma-crm",
       "source": {
         "source": "local",
-        "path": "./plugins/crm"
+        "path": "./plugins/padma-crm"
       },
       "policy": {
         "installation": "AVAILABLE",
