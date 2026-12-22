@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "learn-billing": {
+      "type": "http",
+      "url": "https://learn.derose.app/mcp/billing"
+    }
+  }
+}

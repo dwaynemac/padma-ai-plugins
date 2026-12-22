@@ -9,7 +9,7 @@ require "open3"
 
 class MarketplaceCompatibilityTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
-  PORTABLE_PLUGINS = %w[padma-crm padma-learn learn-derose padma-money].freeze
+  PORTABLE_PLUGINS = %w[padma-crm padma-learn padma-learn-billing learn-derose padma-money].freeze
   AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
   AGENT_PLUGIN_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
   PORTABLE_MANIFEST_FIELDS = %w[
@@ -76,7 +76,7 @@ class MarketplaceCompatibilityTest < Minitest::Test
 
   def test_product_names_match_across_clients
     PORTABLE_PLUGINS.each do |name|
-      display = name == "learn-derose" ? "Learn DeROSE" : name.tr("-", " ").upcase
+      display = {"learn-derose" => "Learn DeROSE", "padma-learn-billing" => "PADMA Learn Billing"}.fetch(name) { name.tr("-", " ").upcase }
       assert_equal display, read_json("portable/#{name}/plugin.json").dig("extensions", "com.openai", "interface", "displayName")
       assert_equal display, read_json("plugins/#{name}/.codex-plugin/plugin.json").dig("interface", "displayName")
       skill = YAML.safe_load_file(File.join(ROOT, "plugins", name, "skills", name, "agents/openai.yaml"))
@@ -164,6 +164,21 @@ class MarketplaceCompatibilityTest < Minitest::Test
       assert_equal "https://accounts.derose.app/oauth/authorize", auth.fetch("authorizationUrl")
       assert_equal "https://accounts.derose.app/oauth/token", auth.fetch("tokenUrl")
     end
+  end
+
+  def test_billing_has_a_separate_authorization_and_server
+    name = "padma-learn-billing"
+    catalog = read_json(".agents/plugins/marketplace.json")
+    entry = catalog.fetch("plugins").find { |plugin| plugin.fetch("name") == name }
+    assert_equal "ON_INSTALL", entry.dig("policy", "authentication")
+    servers = read_json("plugins/#{name}/.mcp.json").fetch("mcpServers")
+    assert_equal ["learn-billing"], servers.keys
+    url = "https://learn.derose.app/mcp/billing"
+    assert_equal url, servers.dig("learn-billing", "url")
+    skill = YAML.safe_load_file(File.join(ROOT, "plugins", name, "skills", name, "agents/openai.yaml"))
+    tools = skill.fetch("dependencies").fetch("tools")
+    assert_equal [["learn-billing", "streamable_http", url]], tools.map { |tool| tool.values_at("value", "transport", "url") }
+    assert_equal "https://learn.derose.app/mcp/teaching", read_json("plugins/padma-learn/.mcp.json").dig("mcpServers", "learn", "url")
   end
 
   def test_learn_derose_uses_only_the_student_server_and_booking_permissions

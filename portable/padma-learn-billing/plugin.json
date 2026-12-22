@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "padma-learn-billing",
+  "version": "0.1.0",
+  "description": "Consultá suscripciones y pagos, programá cambios individuales o por lote y administrá suscripciones en escuelas autorizadas de Learn.",
+  "author": {
+    "name": "HARAPPA srl"
+  },
+  "homepage": "https://learn.derose.app/",
+  "keywords": [
+    "learn",
+    "billing",
+    "padma",
+    "mcp"
+  ],
+  "repository": "https://github.com/dwaynemac/padma-ai-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PADMA Learn Billing",
+        "shortDescription": "Gestión de suscripciones de Learn",
+        "longDescription": "Consultá pagos y cambios pendientes. Revisá los importes y las fechas antes de programar aumentos individuales o por lote, editar, pausar, reactivar o cancelar suscripciones.",
+        "developerName": "HARAPPA srl",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://learn.derose.app/",
+        "defaultPrompt": [
+          "Listá mis escuelas autorizadas sin hacer cambios.",
+          "Mostrame los próximos aumentos programados.",
+          "Prepará una vista previa de un aumento del 10 % sin aplicarlo."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

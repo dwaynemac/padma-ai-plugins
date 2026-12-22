@@ -1,0 +1,18 @@
+{
+  "name": "padma-learn-billing",
+  "version": "0.1.0",
+  "description": "Consultá suscripciones y pagos, programá cambios individuales o por lote y administrá suscripciones en escuelas autorizadas de Learn.",
+  "author": {
+    "name": "HARAPPA srl"
+  },
+  "homepage": "https://learn.derose.app/",
+  "keywords": [
+    "learn",
+    "billing",
+    "padma",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/dwaynemac/padma-ai-plugins"
+}

@@ -1,0 +1,12 @@
+interface:
+  display_name: "PADMA Learn Billing"
+  short_description: "Consultar y gestionar suscripciones de Learn"
+  default_prompt: "Usá $padma-learn-billing para revisar cambios de suscripciones pendientes en mi escuela."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "learn-billing"
+      description: "Servidor MCP de gestión de suscripciones de Learn"
+      transport: "streamable_http"
+      url: "https://learn.derose.app/mcp/billing"

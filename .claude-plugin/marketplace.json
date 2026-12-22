@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "padma-ai-plugins",
-  "description": "PADMA CRM, PADMA MONEY, PADMA LEARN para instructores, Learn DeROSE para alumnos y DeROSE eBooks para Claude Code.",
+  "description": "PADMA CRM, PADMA MONEY, PADMA LEARN para instructores, PADMA Learn Billing, Learn DeROSE para alumnos y DeROSE eBooks para Claude Code.",
   "owner": {
     "name": "HARAPPA srl"
   },
@@ -10,6 +10,11 @@
       "name": "padma-learn",
       "source": "./plugins/padma-learn",
       "description": "PADMA LEARN para instructores permite administrar escuelas autorizadas mediante el MCP docente: publicaciones, alumnos, accesos, suscripciones, cursos, módulos, miembros, reservas, precios para invitados, check-ins y reportes de asistencia. Podés cruzar datos con CRM y Money si autorizás cada conexión."
+    },
+    {
+      "name": "padma-learn-billing",
+      "source": "./plugins/padma-learn-billing",
+      "description": "Consultá suscripciones y pagos, programá cambios individuales o por lote y administrá suscripciones en escuelas autorizadas de Learn."
     },
     {
       "name": "learn-derose",

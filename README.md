@@ -10,6 +10,7 @@ trabajar con sus datos desde Codex y Claude Code.
 | [PADMA CRM](#padma-crm) (`padma-crm`) | Gestiona la relación con los contactos y el seguimiento comercial. Permite registrar comunicaciones, consultar métricas de conversión y administrar proyectos y tareas operativas. |
 | [PADMA MONEY](#padma-money) (`padma-money`) | Gestiona las finanzas del negocio. Permite consultar saldos y movimientos, administrar presupuestos y planes de pago, e identificar meses impagos. |
 | [Learn DeROSE](#learn-derose) (`learn-derose`) | Permite a cada alumno consultar clases y gestionar sus propias reservas. |
+| [PADMA Learn Billing](#padma-learn-billing) (`padma-learn-billing`) | Permite gestionar suscripciones y programar cambios individuales o por lote en Learn. |
 | [PADMA LEARN](#padma-learn) (`padma-learn`) | Permite a instructores y administradores gestionar alumnos, accesos, publicaciones, cursos, reservas y asistencia, y consultar suscripciones. |
 | [`ebooks`](#ebooks) | Busca pasajes en DeROSE eBooks, verifica citas con enlaces al lector y consulta la nomenclatura de ásanas de Swásthya Yôga. |
 
@@ -40,7 +41,7 @@ Este repositorio publica catálogos específicos para cada cliente. Ambos
 instalan los mismos plugins, skills y conexiones MCP con las aplicaciones de
 PADMA.
 
-Para instalar PADMA CRM, PADMA LEARN, Learn DeROSE o PADMA MONEY en Codex o Claude Code, elegí el plugin
+Para instalar PADMA CRM, PADMA LEARN, PADMA Learn Billing, Learn DeROSE o PADMA MONEY en Codex o Claude Code, elegí el plugin
 en el marketplace y autorizá el acceso cuando se abra OAuth. El plugin
 incluye la dirección del servidor MCP. Si ya lo tenías instalado, actualizalo
 y abrí una sesión nueva.
@@ -87,6 +88,7 @@ claude plugin marketplace add dwaynemac/padma-ai-plugins
 claude plugin install padma-crm@padma-ai-plugins
 claude plugin install padma-money@padma-ai-plugins
 claude plugin install padma-learn@padma-ai-plugins
+claude plugin install padma-learn-billing@padma-ai-plugins
 claude plugin install learn-derose@padma-ai-plugins
 claude plugin install ebooks@padma-ai-plugins
 ```
@@ -173,7 +175,7 @@ de cada módulo. Eliminar un módulo conserva sus publicaciones en el curso sin
 módulo. Estas operaciones requieren el soporte correspondiente desplegado en
 Learn; el plugin comprueba las tools y campos disponibles antes de usarlos.
 
-El MCP permite consultar suscripciones, pagos y cambios programados. Gestioná cambios de suscripción y precios para invitados en la interfaz de administración de Learn. La skill puede guiarte hasta el registro correcto.
+El MCP permite consultar suscripciones, pagos y cambios programados. Para gestionar cambios de suscripción, usá [PADMA Learn Billing](#padma-learn-billing) o la administración de Learn. Los precios para invitados se gestionan en la administración. La skill puede guiarte hasta el registro correcto.
 
 No administra cuentas de teachers ni configuración global; no automatiza
 duplicación avanzada, híbridos, reuniones Zoom ni grabaciones. Las reservas
@@ -201,6 +203,21 @@ La skill enseña a releer el resultado y distinguir cambios locales, efectos
 confirmados por gateways y sincronizaciones pendientes.
 Consultá el [contrato de operaciones](plugins/padma-learn/skills/padma-learn/references/mcp-operations.md)
 y la [guía de reportes](plugins/padma-learn/skills/padma-learn/references/reports.md).
+
+### PADMA Learn Billing
+
+Instalá `padma-learn-billing` y autorizá por separado la conexión `learn-billing`
+a `https://learn.derose.app/mcp/billing`. Podés usarla junto con PADMA LEARN.
+La autorización docente no se transfiere. Learn verifica tus permisos en cada escuela.
+
+Empezá con «Listá mis escuelas en PADMA Learn Billing sin hacer cambios».
+Después podés consultar pagos y suscripciones o pedir una vista previa de un
+aumento por lote. Revisá la sede, las suscripciones, las fechas y los importes
+antes de confirmar. Cada lote admite hasta 100 suscripciones.
+
+La [guía de operaciones](plugins/padma-learn-billing/skills/padma-learn-billing/SKILL.md)
+también cubre edición, pausa, reactivación y cancelación. Algunas acciones
+afectan directamente al proveedor de pagos. Billing no ofrece reembolsos.
 
 ### eBooks
 
@@ -510,8 +527,9 @@ plugins/                           plugins instalables
   padma-money/                     integración MCP con PADMA MONEY
   padma-crm/                       integración MCP con PADMA CRM
   padma-learn/                     PADMA LEARN para instructores
+  padma-learn-billing/             PADMA Learn Billing para suscripciones
   learn-derose/                    Learn DeROSE para alumnos
-portable/                          manifiestos portables de CRM, PADMA LEARN, Learn DeROSE y Money
+portable/                          manifiestos portables de CRM, PADMA LEARN, Billing, Learn DeROSE y Money
 ```
 
 Los catálogos no son intercambiables: cada cliente usa un esquema de

@@ -17,6 +17,18 @@
       "category": "Productivity"
     },
     {
+      "name": "padma-learn-billing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/padma-learn-billing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "learn-derose",
       "source": {
         "source": "local",
