@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "padma-learn",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "PADMA LEARN permite a instructores y administradores gestionar publicaciones, alumnos, accesos, cursos, módulos, miembros, reservas y check-ins de sus escuelas autorizadas y consultar suscripciones, pagos y reportes de asistencia. Podés cruzar datos con CRM y Money si autorizás cada conexión.",
   "author": {
     "name": "HARAPPA srl"

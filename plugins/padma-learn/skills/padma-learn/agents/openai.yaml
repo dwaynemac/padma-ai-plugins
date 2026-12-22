@@ -1,6 +1,6 @@
 interface:
   display_name: "PADMA LEARN"
-  short_description: "Administrar accesos y cursos, y consultar suscripciones en Learn"
+  short_description: "Gestionar accesos y cursos, y consultar suscripciones"
   default_prompt: "Usá $padma-learn para administrar mi escuela autorizada en Learn, programar cambios de acceso, revisar cambios de precio programados en suscripciones, organizar cursos o consultar reportes de asistencia."
 
 dependencies:

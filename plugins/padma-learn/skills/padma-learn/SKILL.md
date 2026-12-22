@@ -52,8 +52,9 @@ una consulta contextual.
   o cambios pendientes de suscripciones, consultá
   `list_subscription_updates(pending: true)`. Para interpretar los resultados
   o consultar el historial, seguí [cambios programados](references/subscriptions.md#cambios-programados).
-  Antes de gestionar una suscripción o un pago en la interfaz, leé
-  [suscripciones y administración en Learn](references/subscriptions.md).
+  El MCP docente ofrece estas consultas en modo de solo lectura. Para editar o
+  eliminar una suscripción o un cambio programado, derivá a PADMA Learn Billing
+  o guiá al usuario según [la guía de administración en Learn](references/subscriptions.md).
 - **Precios para invitados:** para configurarlos, seguí
   [la guía de administración en Learn](references/subscriptions.md#operar-en-la-interfaz-de-learn).
 - **Reservas y check-ins:** distinguí la reserva de una plaza de la asistencia

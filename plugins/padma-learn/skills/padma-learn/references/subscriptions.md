@@ -23,12 +23,11 @@ el importe y la moneda antes de interpretar una suscripción.
   pendientes, compará con el importe vigente de la suscripción. Un cambio
   pendiente puede tener su fecha programada en el pasado.
 
-## Eliminar registros locales
+## Gestionar suscripciones
 
-Para eliminar un registro local autorizado, usá `delete_subscription` o
-`delete_subscription_update` con su revisión vigente. Verificá que el usuario
-haya pedido esa eliminación concreta. Si pide cancelar la suscripción con el
-proveedor, llevalo a la interfaz de Learn para realizar la cancelación.
+Usá PADMA Learn Billing para eliminar una suscripción local elegible,
+quitar un cambio pendiente o cancelar una suscripción en el proveedor.
+También podés guiar al usuario hasta la suscripción en Administración.
 
 ## Operar en la interfaz de Learn
 

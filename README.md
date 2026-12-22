@@ -175,7 +175,7 @@ de cada módulo. Eliminar un módulo conserva sus publicaciones en el curso sin
 módulo. Estas operaciones requieren el soporte correspondiente desplegado en
 Learn; el plugin comprueba las tools y campos disponibles antes de usarlos.
 
-El MCP permite consultar suscripciones, pagos y cambios programados. Para gestionar cambios de suscripción, usá [PADMA Learn Billing](#padma-learn-billing) o la administración de Learn. Los precios para invitados se gestionan en la administración. La skill puede guiarte hasta el registro correcto.
+El MCP docente permite consultar suscripciones, pagos y cambios programados en modo de solo lectura. Para editar o eliminar una suscripción o un cambio programado, usá [PADMA Learn Billing](#padma-learn-billing) o la administración de Learn. Los precios para invitados se gestionan en la administración. La skill puede guiarte hasta el registro correcto.
 
 No administra cuentas de teachers ni configuración global; no automatiza
 duplicación avanzada, híbridos, reuniones Zoom ni grabaciones. Las reservas
@@ -216,8 +216,9 @@ aumento por lote. Revisá la sede, las suscripciones, las fechas y los importes
 antes de confirmar. Cada lote admite hasta 100 suscripciones.
 
 La [guía de operaciones](plugins/padma-learn-billing/skills/padma-learn-billing/SKILL.md)
-también cubre edición, pausa, reactivación y cancelación. Algunas acciones
-afectan directamente al proveedor de pagos. Billing no ofrece reembolsos.
+también cubre edición, pausa, reactivación, cancelación y eliminación de
+suscripciones locales elegibles y cambios pendientes. La cancelación actúa
+sobre el proveedor de pagos. Los reembolsos se gestionan en Administración.
 
 ### eBooks
 

@@ -1,7 +1,7 @@
 {
   "name": "padma-learn-billing",
-  "version": "0.1.0",
-  "description": "Consultá suscripciones y pagos, programá cambios individuales o por lote y administrá suscripciones en escuelas autorizadas de Learn.",
+  "version": "0.1.1",
+  "description": "Consultá suscripciones y pagos, programá cambios individuales o por lote y administrá suscripciones en escuelas autorizadas de Learn. Eliminá suscripciones locales elegibles o cambios pendientes.",
   "author": {
     "name": "HARAPPA srl"
   },
